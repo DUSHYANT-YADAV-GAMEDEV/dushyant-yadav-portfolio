@@ -1,117 +1,595 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="en" data-theme="white-studio">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dushyant Yadav — game development, 3D modeling, programming, and web portfolio.">
-  <title>Dushyant Yadav | Game Developer &amp; 3D Modeling Student Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <style>
-    :root { font-family: Inter, sans-serif; color: #080808; background: #fff; scroll-behavior: smooth; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #fff; overflow-x: hidden; }
-    h1,h2,h3 { font-family: 'Space Grotesk', sans-serif; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .surface { border: 1.5px solid #e5e7eb; background: #fff; box-shadow: 0 10px 30px -12px #00000012; transition: .25s ease; }
-    .surface:hover { border-color: #000; }
-    .badge { display: inline-block; border: 1px solid #000; border-radius: 999px; padding: .3rem .7rem; font: 600 .72rem 'JetBrains Mono', monospace; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; border: 1.5px solid #000; border-radius: .8rem; padding: .8rem 1rem; font-weight: 600; transition: .2s; }
-    .btn-dark { color: #fff; background: #000; }
-    .btn-dark:hover { color: #000; background: #fff; transform: translateY(-2px); }
-    .btn-light { color: #000; background: #fff; }
-    .btn-light:hover { color: #fff; background: #000; transform: translateY(-2px); }
-    .project[hidden] { display: none; }
-    #loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #fff; transition: opacity .4s, visibility .4s; }
-    #loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
-    .reveal { animation: rise .65s both; }
-    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-  </style>
-</head>
-<body class="text-black selection:bg-black selection:text-white">
-  <div id="loader" role="status" aria-live="polite"><div class="text-center px-6"><span class="badge">Game Developer Student Portfolio</span><h1 class="text-5xl font-bold mt-5">こんにちは</h1><p class="mono mt-2">Welcome · Konnichiwa</p><button id="skip-loader" class="underline mt-6 text-sm">Enter portfolio →</button></div></div>
-  <header class="fixed top-0 inset-x-0 z-40 bg-white/95 border-b border-gray-200 backdrop-blur">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-3"><span class="w-10 h-10 grid place-items-center rounded-xl border-2 border-black font-bold">DY</span><span><b class="block leading-tight">Dushyant Yadav</b><small class="mono text-gray-600">Game Dev &amp; 3D Learner</small></span></a>
-      <nav class="hidden md:flex gap-5 text-sm"><a href="#about">About</a><a href="#learning">Learning</a><a href="#roadmap">Roadmap</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-      <button id="menu-button" class="md:hidden border border-black rounded-lg px-3 py-2" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
-    </div>
-    <nav id="mobile-nav" class="hidden md:hidden px-5 pb-4 space-y-3"><a class="block" href="#about">About</a><a class="block" href="#learning">Learning</a><a class="block" href="#roadmap">Roadmap</a><a class="block" href="#projects">Projects</a><a class="block" href="#contact">Contact</a></nav>
-  </header>
-  <main class="pt-24">
-    <section id="home" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-5 gap-10 items-center">
-      <div class="lg:col-span-3 reveal">
-        <span class="badge"><i class="fa-solid fa-code mr-2"></i>High School Student · Self-Motivated Game Dev Learner</span>
-        <p class="mono uppercase text-sm mt-7">Hello · 初めまして (Hajimemashite)</p>
-        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight mt-2">I am <span class="underline underline-offset-8">Dushyant Yadav</span></h1>
-        <p class="text-xl sm:text-2xl font-semibold mt-5">A student &amp; <span id="changing-title">Aspiring Game Developer</span><span aria-hidden="true">|</span></p>
-        <p class="text-gray-700 leading-relaxed mt-5 max-w-2xl">I am a passionate high school student building a strong foundation in <b>Game Development</b> from the ground up. I approach programming and 3D creation with curiosity, humility, and daily practice—steadily developing my skills in Python, C, web coding, and 3D modeling.</p>
-        <div class="flex flex-wrap gap-3 mt-7"><a class="btn btn-dark" href="#projects"><i class="fa-solid fa-cubes"></i>Explore My Work</a><a class="btn btn-light" href="#roadmap"><i class="fa-solid fa-compass"></i>Learning Roadmap</a><button class="btn btn-light" data-copy-email><i class="fa-regular fa-envelope"></i>raodev1603@gmail.com</button></div>
-        <div class="mt-8"><p class="mono text-xs uppercase text-gray-600 mb-3">Profiles &amp; creative work</p><div class="flex flex-wrap gap-3"><a class="surface rounded-xl px-4 py-3" href="https://share.google/gbfzPCZMHbKIsOgcV" target="_blank" rel="noopener noreferrer"><b><i class="fa-solid fa-cube mr-2"></i>Sketchfab</b><small class="block mono text-gray-600">@DUSHYANTYADAV</small></a><a class="surface rounded-xl px-4 py-3" href="https://devyadav.itch.io/" target="_blank" rel="noopener noreferrer"><b><i class="fa-solid fa-gamepad mr-2"></i>Itch.io</b><small class="block mono text-gray-600">DUSHYANT YADAV</small></a><a class="surface rounded-xl px-4 py-3" href="https://github.com/DUSHYANT-YADAV-GAMEDEV" target="_blank" rel="noopener noreferrer"><b><i class="fa-brands fa-github mr-2"></i>GitHub</b><small class="block mono text-gray-600">GAMEDEV</small></a><a class="surface rounded-xl px-4 py-3" href="https://share.google/ZzoAiZYrzGW5DpqSX" target="_blank" rel="noopener noreferrer"><b><i class="fa-brands fa-linkedin mr-2"></i>LinkedIn</b><small class="block mono text-gray-600">Dushyant Yadav</small></a></div></div>
-      </div>
-      <aside id="about" class="surface rounded-2xl p-6 lg:col-span-2 reveal"><div class="flex justify-between items-center border-b pb-4"><span class="mono text-sm">student_profile.md</span><button id="bio-toggle" class="btn btn-light text-xs py-2">Switch to 日本語 (JP)</button></div><article id="bio-en" class="pt-5"><span class="badge">English Introduction · Learner Profile</span><h2 class="text-2xl font-bold mt-4">About My Game Dev Journey</h2><p class="text-gray-700 mt-3 leading-relaxed">Hello! My name is <b>Dushyant Yadav</b>. I am a dedicated high school student and self-motivated learner with a deep passion for game development, programming, and 3D digital art.</p><p class="text-gray-700 mt-3 leading-relaxed">I love learning how games work from the ground up. Every day, I practice programming logic in Python and C, build interactive interfaces with web coding, and create 3D models and playable prototypes.</p><p class="mono text-xs text-gray-600 mt-5 border-t pt-4">Mindset: Shoshin (初心 - Beginner's Mind)</p></article><article id="bio-jp" class="pt-5" hidden lang="ja"><span class="badge">日本語の自己紹介 · 丁寧語</span><h2 class="text-xl font-bold mt-4">自己紹介（ゲーム開発の学習）</h2><p class="text-gray-700 mt-3 leading-relaxed">初めまして。<b>ドゥシャント・ヤダヴ (Dushyant Yadav)</b> と申します。ゲーム開発とプログラミングに強い情熱を持つ高校生です。</p><p class="text-gray-700 mt-3 leading-relaxed">私はまだ学習途上の学生ですが、「初心」を大切にし、毎日基礎を積み重ねています。Python、C言語、Web制作、3Dモデリングやゲーム試作を独学で学んでおります。どうぞよろしくお願いいたします。</p><p class="mono text-xs text-gray-600 mt-5 border-t pt-4">姿勢：継続は力なり</p></article></aside>
-    </section>
-    <section id="learning" class="max-w-7xl mx-auto px-4 sm:px-6 py-14"><div class="text-center max-w-3xl mx-auto mb-9"><span class="badge">Foundations &amp; Daily Practice</span><h2 class="text-3xl sm:text-4xl font-bold mt-4">My Active Learning Journey</h2><p class="text-gray-700 mt-3">No arbitrary mastery percentages—these are the topics I am actively studying and practicing.</p></div><div class="grid md:grid-cols-3 gap-5"><article class="surface rounded-2xl p-6"><i class="fa-brands fa-python text-3xl"></i><h3 class="text-xl font-bold mt-3">Python Programming</h3><p class="text-gray-700 mt-2">Building algorithmic thinking, clean syntax habits, and problem-solving logic for game scripting and tools.</p><p class="mono text-xs mt-4">Control flow · Functions · Lists · Dictionaries</p><p class="border-t mt-4 pt-4 text-sm text-gray-700"><b>Current focus:</b> loops, conditional logic, data structures, and object-oriented programming for reusable game entities.</p></article><article class="surface rounded-2xl p-6"><span class="mono text-3xl font-bold">C</span><h3 class="text-xl font-bold mt-3">C Programming</h3><p class="text-gray-700 mt-2">Understanding memory, data types, and performance—an essential foundation for C++ and C# game engines.</p><p class="mono text-xs mt-4">Memory · Pointers · Arrays · Structs</p><p class="border-t mt-4 pt-4 text-sm text-gray-700"><b>Current focus:</b> strict data types, memory fundamentals, and structured player-stat models.</p></article><article class="surface rounded-2xl p-6"><i class="fa-solid fa-cube text-3xl"></i><h3 class="text-xl font-bold mt-3">Web Coding &amp; 3D Art</h3><p class="text-gray-700 mt-2">Combining HTML, CSS, and JavaScript with 3D asset creation and game prototyping.</p><p class="mono text-xs mt-4">HTML / CSS / JS · UI · Low-poly 3D</p><p class="border-t mt-4 pt-4 text-sm text-gray-700"><b>Current focus:</b> interactive interfaces, topology, UV mapping, lighting, and iteration on Itch.io.</p></article></div></section>
-    <section id="roadmap" class="max-w-7xl mx-auto px-4 sm:px-6 py-14"><div class="text-center mb-9"><span class="badge">Step-by-Step Progression</span><h2 class="text-3xl sm:text-4xl font-bold mt-4">Game Dev Learning Roadmap</h2></div><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><article class="surface rounded-2xl p-5"><span class="mono text-xs">STAGE 01 · FOUNDATION</span><h3 class="font-bold text-lg mt-2">Core Programming</h3><p class="text-sm text-gray-700 mt-2">Python, C, web coding, algorithms, and mathematics.</p></article><article class="surface rounded-2xl p-5"><span class="mono text-xs">STAGE 02 · 3D PIPELINE</span><h3 class="font-bold text-lg mt-2">3D Modeling &amp; Assets</h3><p class="text-sm text-gray-700 mt-2">Topology, UV mapping, lighting, and Sketchfab publishing.</p></article><article class="surface rounded-2xl p-5"><span class="mono text-xs">STAGE 03 · PROTOTYPING</span><h3 class="font-bold text-lg mt-2">Game Engines &amp; Loops</h3><p class="text-sm text-gray-700 mt-2">Gameplay mechanics, collisions, state machines, and Itch.io builds.</p></article><article class="surface rounded-2xl p-5"><span class="mono text-xs">STAGE 04 · LONG-TERM</span><h3 class="font-bold text-lg mt-2">Game Dev Career</h3><p class="text-sm text-gray-700 mt-2">C++/C#, graphics, physics, collaboration, and complete games.</p></article></div></section>
-    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 py-14"><div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8"><div><span class="badge">Hands-On Practice &amp; Repositories</span><h2 class="text-3xl sm:text-4xl font-bold mt-4">3D Models, Prototypes &amp; Code</h2><p class="text-gray-700 mt-2 max-w-2xl">Explore 3D models, playable games, and programming practice.</p></div><div class="flex flex-wrap gap-2"><button class="filter btn btn-dark text-xs py-2" data-filter="all">All Work</button><button class="filter btn btn-light text-xs py-2" data-filter="3d">3D Assets</button><button class="filter btn btn-light text-xs py-2" data-filter="game">Games</button><button class="filter btn btn-light text-xs py-2" data-filter="code">Code</button></div></div><div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <article class="project surface rounded-2xl p-5" data-category="3d"><span class="badge">Sketchfab · 3D Environment</span><h3 class="text-xl font-bold mt-4">Candy Shop — 3D Storefront</h3><p class="text-sm text-gray-700 mt-2">Stylized architectural storefront model with low-poly geometry, awning details, and game-world proportions.</p><a class="btn btn-dark mt-5 text-sm" href="https://sketchfab.com/3d-models/candy-shop-f825f45bfc3f4bb2b6d8150ba5c2c8f8" target="_blank" rel="noopener noreferrer">View on Sketchfab <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
-      <article class="project surface rounded-2xl p-5" data-category="3d"><span class="badge">Sketchfab · Urban Prop</span><h3 class="text-xl font-bold mt-4">Bus Stop — Street Diorama</h3><p class="text-sm text-gray-700 mt-2">Urban bus stop shelter and street environment prop focused on proportions, topology, and lighting readability.</p><a class="btn btn-dark mt-5 text-sm" href="https://sketchfab.com/3d-models/bus-stop-726771c494c849d6a68c87a1fb3a7c66" target="_blank" rel="noopener noreferrer">View on Sketchfab <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
-      <article class="project surface rounded-2xl p-5" data-category="game"><span class="badge">Itch.io · 2D Retro</span><h3 class="text-xl font-bold mt-4">Flappy Bird</h3><p class="text-sm text-gray-700 mt-2">Playable retro bird game with jump sound effects, sprite assets, and upper/lower boundary game-over logic.</p><a class="btn btn-dark mt-5 text-sm" href="https://devyadav.itch.io/flappy-bird" target="_blank" rel="noopener noreferrer">Play on Itch.io <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
-      <article class="project surface rounded-2xl p-5" data-category="game"><span class="badge">Itch.io · Godot Showcase</span><h3 class="text-xl font-bold mt-4">Memories of Summer: The Big Tree Village</h3><p class="text-sm text-gray-700 mt-2">A Godot Summer Game Jam experience exploring village world-building and nostalgic summer storytelling.</p><a class="btn btn-dark mt-5 text-sm" href="https://devyadav.itch.io/" target="_blank" rel="noopener noreferrer">View on Itch.io <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
-      <article class="project surface rounded-2xl p-5" data-category="code"><span class="badge">GitHub · Game Logic</span><h3 class="text-xl font-bold mt-4">Flappy Bird — Boundary Physics</h3><p class="text-sm text-gray-700 mt-2">Practice with vertical impulse, gravity, obstacle collisions, game states, and screen-boundary detection.</p><a class="btn btn-dark mt-5 text-sm" href="https://github.com/DUSHYANT-YADAV-GAMEDEV" target="_blank" rel="noopener noreferrer">GitHub Profile <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
-      <article class="project surface rounded-2xl p-5" data-category="code"><span class="badge">Godot · Python · C</span><h3 class="text-xl font-bold mt-4">Tic-Tac-Toe &amp; Logic Practice</h3><p class="text-sm text-gray-700 mt-2">3×3 board state, alternating turns, win/draw validation, and foundational programming exercises.</p><a class="btn btn-dark mt-5 text-sm" href="https://github.com/DUSHYANT-YADAV-GAMEDEV" target="_blank" rel="noopener noreferrer">GitHub Profile <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
-    </div></section>
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-14"><div class="text-center mb-8"><span class="badge">Mindset &amp; Creative Workflow</span><h2 class="text-3xl sm:text-4xl font-bold mt-4">Game Dev Philosophy</h2></div><div class="grid sm:grid-cols-2 gap-4"><article class="surface rounded-2xl p-5"><h3 class="font-bold">What motivates me?</h3><p class="text-sm text-gray-700 mt-2">Game development brings together logic, mathematics, visual storytelling, and interaction. Each bug or modeling challenge is a chance to learn.</p></article><article class="surface rounded-2xl p-5"><h3 class="font-bold">Why programming and 3D?</h3><p class="text-sm text-gray-700 mt-2">Learning both helps me understand the complete game production pipeline—from asset optimization to physics and gameplay logic.</p></article><article class="surface rounded-2xl p-5"><h3 class="font-bold">How do I keep learning?</h3><p class="text-sm text-gray-700 mt-2">I balance schoolwork with consistent practice. Mathematics and physics support game concepts like vectors, coordinates, and velocity.</p></article><article class="surface rounded-2xl p-5"><h3 class="font-bold">What does Shoshin mean?</h3><p class="text-sm text-gray-700 mt-2"><em>Shoshin</em> means approaching each subject with openness and humility, valuing feedback and steady improvement.</p></article></div></section>
-    <section id="contact" class="max-w-5xl mx-auto px-4 sm:px-6 py-14"><div class="surface rounded-3xl p-8 sm:p-12 text-center"><span class="badge">ご高覧ありがとうございます</span><h2 class="text-3xl sm:text-4xl font-bold mt-4">Let's Connect</h2><p class="text-gray-700 mt-3 max-w-2xl mx-auto">I would be honored to connect with game development educators, mentors, and fellow student creators.</p><button class="btn btn-dark mt-6" data-copy-email><i class="fa-regular fa-envelope"></i><span>raodev1603@gmail.com</span><small>Click to Copy</small></button><div class="flex flex-wrap justify-center gap-3 mt-8"><a class="btn btn-light" href="https://share.google/gbfzPCZMHbKIsOgcV" target="_blank" rel="noopener noreferrer">Sketchfab</a><a class="btn btn-light" href="https://devyadav.itch.io/" target="_blank" rel="noopener noreferrer">Itch.io</a><a class="btn btn-light" href="https://github.com/DUSHYANT-YADAV-GAMEDEV" target="_blank" rel="noopener noreferrer">GitHub</a><a class="btn btn-light" href="https://share.google/ZzoAiZYrzGW5DpqSX" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><p id="copy-status" class="mono text-sm mt-4" role="status" aria-live="polite"></p></div></section>
-  </main>
-  <footer class="border-t border-gray-200 py-7 px-4 text-center text-xs mono text-gray-600"><p>Designed &amp; coded by <b class="text-black">Dushyant Yadav</b> · Game Developer Student Portfolio</p><p class="mt-2">Built with HTML, CSS &amp; JavaScript · 初心忘るべからず</p></footer>
-  <script>
-    const loader = document.getElementById('loader');
-    const hideLoader = () => loader.classList.add('done');
-    document.getElementById('skip-loader').addEventListener('click', hideLoader);
-    window.addEventListener('load', () => setTimeout(hideLoader, 450));
-    setTimeout(hideLoader, 1800);
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dushyant Yadav — game development, 3D modeling, programming, and web portfolio.">
+    <title>Dushyant Yadav | Game Developer &amp; 3D Modeling Student Portfolio</title>
 
-    const phrases = ['Aspiring Game Developer', '3D Modeling Enthusiast', 'Python & C Learner', 'Continuous Learner'];
-    let phraseIndex = 0;
-    setInterval(() => {
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      document.getElementById('changing-title').textContent = phrases[phraseIndex];
-    }, 2300);
+    <!-- Tailwind CSS CDN for responsive layout utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    const menuButton = document.getElementById('menu-button');
-    const mobileNav = document.getElementById('mobile-nav');
-    menuButton.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
-    mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileNav.classList.add('hidden')));
+    <!-- Google Fonts: Inter, Space Grotesk, Noto Sans JP, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-    const bioToggle = document.getElementById('bio-toggle');
-    bioToggle.addEventListener('click', () => {
-      const japanese = document.getElementById('bio-jp');
-      const showJapanese = japanese.hidden;
-      japanese.hidden = !showJapanese;
-      document.getElementById('bio-en').hidden = showJapanese;
-      bioToggle.textContent = showJapanese ? 'Switch to English (EN)' : 'Switch to 日本語 (JP)';
-    });
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
-      const category = button.dataset.filter;
-      document.querySelectorAll('.filter').forEach(item => item.className = `filter btn ${item === button ? 'btn-dark' : 'btn-light'} text-xs py-2`);
-      document.querySelectorAll('.project').forEach(card => card.hidden = category !== 'all' && card.dataset.category !== category);
-    }));
+    <style>
+        /* ==========================================================================
+           1. 100% PURE SOLID WHITE BACKGROUND & CRISP BLACK THEME VARIABLES
+           ("Pure White Studio" vs "Ink Blueprint" — Both 100% Solid White BG)
+           ========================================================================== */
+        :root[data-theme="white-studio"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.96);
+            --text-primary: #000000;
+            --text-secondary: #111827;
+            --text-muted: #4b5563;
+            --accent-primary: #000000;
+            --accent-secondary: #111827;
+            --border-color: #e5e7eb;
+            --border-strong: #000000;
+            --card-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.07);
+            --badge-bg: #ffffff;
+            --badge-text: #000000;
+        }
 
-    document.querySelectorAll('[data-copy-email]').forEach(button => button.addEventListener('click', async () => {
-      const status = document.getElementById('copy-status');
-      try {
-        await navigator.clipboard.writeText('raodev1603@gmail.com');
-        status.textContent = 'Email copied to clipboard.';
-      } catch (error) {
-        status.textContent = 'Copy unavailable. Email: raodev1603@gmail.com';
-      }
-    }));
-  </script>
-</body>
-</html>
+        :root[data-theme="ink-blueprint"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.98);
+            --text-primary: #000000;
+            --text-secondary: #000000;
+            --text-muted: #1f2937;
+            --accent-primary: #000000;
+            --accent-secondary: #000000;
+            --border-color: #000000;
+            --border-strong: #000000;
+            --card-shadow: 4px 4px 0px #000000;
+            --badge-bg: #ffffff;
+            --badge-text: #000000;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #ffffff !important;
+            background-image: none !important;
+            color: #000000;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+            color: #000000;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Visually hidden checkbox used for zero-JS loader dismissal */
+        .sr-only-toggle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Falling Pink Sakura Petals Layer (click-through over pure white bg) */
+        #sakura-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            pointer-events: none;
+            display: block;
+        }
+
+        /* ==========================================================================
+           2. BULLETPROOF BILINGUAL GREETING LOADER (CSS Bar Fill + Auto-Hide + JS)
+           ========================================================================== */
+        @keyframes loaderBarFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes loaderAutoHide {
+            0%, 78% {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        #bilingual-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: #ffffff;
+            color: #000000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.5s ease;
+            animation: loaderAutoHide 2s ease forwards;
+        }
+
+        /* Progress bar animates purely in CSS so it always fills even if JS is delayed */
+        #loader-bar {
+            width: 0%;
+            animation: loaderBarFill 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #bilingual-loader.loader-hidden,
+        #enter-site:checked ~ #bilingual-loader {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            transform: scale(1.03);
+            pointer-events: none !important;
+            animation: none !important;
+        }
+
+        @keyframes pulseSubtle {
+            0%, 100% { opacity: 0.8; transform: scale(0.99); }
+            50% { opacity: 1; transform: scale(1.01); }
+        }
+
+        .loader-kanji {
+            animation: pulseSubtle 1.8s infinite ease-in-out;
+        }
+
+        /* ==========================================================================
+           3. SCROLL PROGRESS BAR & BACK TO TOP ROCKET
+           ========================================================================== */
+        #scroll-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: #000000;
+            z-index: 1000;
+            transition: width 0.08s linear;
+        }
+
+        #rocket-to-top {
+            position: fixed;
+            bottom: 1.75rem;
+            right: 1.75rem;
+            z-index: 90;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            background-color: #ffffff;
+            color: #000000;
+            border: 1.5px solid #000000;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #rocket-to-top.show-rocket {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #rocket-to-top:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        #rocket-to-top:hover i {
+            transform: translateY(-3px) rotate(-45deg);
+        }
+
+        /* ==========================================================================
+           4. CUSTOM INTERACTIVE CURSOR FOLLOWER (Desktop / Fine Pointer Only)
+           ========================================================================== */
+        @media (pointer: fine) {
+            #cursor-ring {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 34px;
+                height: 34px;
+                border: 1.5px solid #000000;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9998;
+                transform: translate(-50%, -50%);
+                transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease;
+            }
+
+            #cursor-dot {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 6px;
+                height: 6px;
+                background-color: #000000;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9998;
+                transform: translate(-50%, -50%);
+            }
+
+            #cursor-ring.cursor-expanded {
+                width: 54px;
+                height: 54px;
+                background-color: rgba(0, 0, 0, 0.05);
+                border-color: #000000;
+            }
+        }
+
+        @media (pointer: coarse) {
+            #cursor-ring, #cursor-dot {
+                display: none !important;
+            }
+        }
+
+        /* ==========================================================================
+           5. 3D CARD FLIP BIO TOGGLE (EN / JP) — CSS Grid Stack Prevents Clipping
+           ========================================================================== */
+        .bio-perspective {
+            perspective: 1200px;
+            -webkit-perspective: 1200px;
+        }
+
+        .bio-flip-inner {
+            display: grid;
+            position: relative;
+            width: 100%;
+            transition: transform 0.72s cubic-bezier(0.28, 0.85, 0.32, 1.08);
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .bio-flip-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .bio-face {
+            grid-area: 1 / 1;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 310px;
+        }
+
+        .bio-face-front {
+            transform: rotateY(0deg) translateZ(1px);
+            -webkit-transform: rotateY(0deg) translateZ(1px);
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        .bio-face-back {
+            transform: rotateY(180deg) translateZ(1px);
+            -webkit-transform: rotateY(180deg) translateZ(1px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bio-flip-inner.is-flipped .bio-face-front {
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bio-flip-inner.is-flipped .bio-face-back {
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        /* ==========================================================================
+           6. TYPEWRITER CURSOR BLINK
+           ========================================================================== */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.15em;
+            background-color: #000000;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blinkCursor 0.85s steps(1, end) infinite;
+        }
+
+        .typewriter-cursor.is-typing {
+            animation: none;
+            opacity: 1;
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* ==========================================================================
+           7. 3D TILT PROJECT CARDS & INTERACTIVE 3D MODEL VIEWPORT
+           ========================================================================== */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+            will-change: transform;
+            position: relative;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .tilt-card-content {
+            transform: translateZ(16px);
+        }
+
+        .tilt-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.03), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .tilt-card:hover .tilt-glare {
+            opacity: 1;
+        }
+
+        /* Light studio backdrop keeps fallback visible until WebGL actually paints */
+        .model-viewer {
+            position: relative;
+            width: 100%;
+            height: 13rem;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1.5px solid #000000;
+            background-color: #dcdcdc;
+        }
+
+        .model-viewer img {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background-color: #dcdcdc;
+        }
+
+        .model-viewer .viewer-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            color: #111827;
+            font: 600 0.75rem/1.3 'JetBrains Mono', monospace;
+        }
+
+        .model-viewer iframe {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            background-color: transparent;
+            transition: opacity 0.25s ease;
+        }
+
+        /* Locked state blocks dragging, rotating, zooming, and iframe clicks */
+        .model-viewer.is-locked iframe {
+            pointer-events: none;
+        }
+
+        /* Transparent shield keeps page scrolling smooth until user unlocks 3D */
+        .model-viewer .viewer-lock-shield {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            background: transparent;
+            touch-action: pan-y;
+            cursor: default;
+        }
+
+        .model-viewer.is-live .viewer-lock-shield {
+            display: none;
+        }
+
+        /* Top-left badge: compact on static thumbnail, expands to cover Sketchfab author avatar when iframe is active */
+        .model-viewer .viewer-badge-cover {
+            position: absolute;
+            top: 0.625rem;
+            left: 0.625rem;
+            z-index: 12;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.625rem;
+            border-radius: 0.45rem;
+            font: 600 11px/1 'JetBrains Mono', monospace;
+            background-color: #ffffff;
+            color: #000000;
+            border: 1px solid #000000;
+            pointer-events: none;
+            transition: padding 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .model-viewer.is-iframe-active .viewer-badge-cover {
+            top: 6px;
+            left: 6px;
+            height: 46px;
+            min-width: 88px;
+            padding: 0 0.75rem;
+            border-radius: 0.6rem;
+            border-width: 1.5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+            pointer-events: auto;
+            cursor: default;
+        }
+
+        /* Top-right mask covers Sketchfab share/close icons when a locked fallback iframe is visible */
+        .model-viewer .viewer-tr-mask {
+            display: none;
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            z-index: 11;
+            height: 46px;
+            min-width: 88px;
+            padding: 0 0.75rem;
+            border-radius: 0.6rem;
+            font: 600 11px/1 'JetBrains Mono', monospace;
+            background-color: #ffffff;
+            color: #000000;
+            border: 1.5px solid #000000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            pointer-events: auto;
+            cursor: default;
+        }
+
+        .model-viewer.is-iframe-active.is-locked .viewer-tr-mask {
+            display: inline-flex;
+        }
+
+        /* Toggle button sits bottom-right when locked, moves top-right (sized to cleanly mask share/close icons) when live */
+        .model-viewer .viewer-toggle-btn {
+            position: absolute;
+            bottom: 0.625rem;
+            right: 0.625rem;
+            z-index: 12;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+        }
+
+        .model-viewer.is-live .viewer-toggle-btn {
+            bottom: auto;
+            top: 6px;
+            right: 6px;
+            height: 46px;
+            min-width: 96px;
+            padding: 0 0.85rem;
+            border-radius: 0.6rem;
+            border-width: 1.5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Consistent minimal icon banner for Games & GitHub Repos */
+        .preview-banner {
+            position: relative;
+            width: 100%;
+            height: 13rem;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1.5px solid #000000;
+            background:
+                radial-gradient(circle at 80% 20%, #f3f4f6 0%, transparent 55%),
+                linear-gradient(135deg, #fafafa 0%, #f3f4f6 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            text-align: center;
+        }
+
+        .preview-banner .banner-icon {
+            font-size: 2.35rem;
+            color: #000000;
+        }
+
+        /* ==========================================================================
+           8. SAFE SCROLL-TRIGGERED REVEAL ANIMATIONS (Visible By Default!)
+           Hidden ONLY when JS adds `.js-reveal-ready` to <html> so the page
+           can NEVER turn blank white if JavaScript fails or is blocked.
+           ========================================================================== */
+        .reveal-item {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html.js-reveal-ready .reveal-item:not(.revealed) {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+
+        html.js-reveal-ready .reveal-item.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           9. PURE WHITE & BLACK UTILITY SURFACES
+           ========================================================================== */
+        .theme-surface {
+            background-color: #ffffff;
+            border: 1.5px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .theme-surface:hover {
+            border-color: #000000;
+        }
+
+        .theme-nav {
+            background-color: rgba(255, 255, 255, 0.96);
+            border-bottom: 1.5px solid var(--border-color);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Explicit theme button & contrast rules (prevents sticky hover on touchscreens) */
+        #theme-toggle-btn {
+            background-color: #ffffff;
+            color: #000000;
+            border: 1.5px solid #000000;
+            transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        :root[data-theme="ink-blueprint"] #theme-toggle-btn {
+            background-color: #000000;
+            color: #ffffff;
+            border-color: #000000;
+         
