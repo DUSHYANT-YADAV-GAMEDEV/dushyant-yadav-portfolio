@@ -1,0 +1,3102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="white-studio">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dushyant Yadav — game development, 3D modeling, programming, and web portfolio.">
+    <title>Dushyant Yadav | Game Developer &amp; 3D Modeling Student Portfolio</title>
+
+    <!-- Tailwind CSS CDN for responsive layout utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter, Space Grotesk, Noto Sans JP, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. 100% PURE SOLID WHITE BACKGROUND & CRISP BLACK THEME VARIABLES
+           ("Pure White Studio" vs "Ink Blueprint" — Both 100% Solid White BG)
+           ========================================================================== */
+        :root[data-theme="white-studio"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.96);
+            --text-primary: #000000;
+            --text-secondary: #111827;
+            --text-muted: #4b5563;
+            --accent-primary: #000000;
+            --accent-secondary: #111827;
+            --border-color: #e5e7eb;
+            --border-strong: #000000;
+            --card-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.07);
+            --badge-bg: #ffffff;
+            --badge-text: #000000;
+        }
+
+        :root[data-theme="ink-blueprint"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.98);
+            --text-primary: #000000;
+            --text-secondary: #000000;
+            --text-muted: #1f2937;
+            --accent-primary: #000000;
+            --accent-secondary: #000000;
+            --border-color: #000000;
+            --border-strong: #000000;
+            --card-shadow: 4px 4px 0px #000000;
+            --badge-bg: #ffffff;
+            --badge-text: #000000;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #ffffff !important;
+            background-image: none !important;
+            color: #000000;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+            color: #000000;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Visually hidden checkbox used for zero-JS loader dismissal */
+        .sr-only-toggle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Falling Pink Sakura Petals Layer (click-through over pure white bg) */
+        #sakura-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            pointer-events: none;
+            display: block;
+        }
+
+        /* ==========================================================================
+           2. BULLETPROOF BILINGUAL GREETING LOADER (CSS Bar Fill + Auto-Hide + JS)
+           ========================================================================== */
+        @keyframes loaderBarFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes loaderAutoHide {
+            0%, 78% {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        #bilingual-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: #ffffff;
+            color: #000000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.5s ease;
+            animation: loaderAutoHide 2s ease forwards;
+        }
+
+        /* Progress bar animates purely in CSS so it always fills even if JS is delayed */
+        #loader-bar {
+            width: 0%;
+            animation: loaderBarFill 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #bilingual-loader.loader-hidden,
+        #enter-site:checked ~ #bilingual-loader {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            transform: scale(1.03);
+            pointer-events: none !important;
+            animation: none !important;
+        }
+
+        @keyframes pulseSubtle {
+            0%, 100% { opacity: 0.8; transform: scale(0.99); }
+            50% { opacity: 1; transform: scale(1.01); }
+        }
+
+        .loader-kanji {
+            animation: pulseSubtle 1.8s infinite ease-in-out;
+        }
+
+        /* ==========================================================================
+           3. SCROLL PROGRESS BAR & BACK TO TOP ROCKET
+           ========================================================================== */
+        #scroll-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: #000000;
+            z-index: 1000;
+            transition: width 0.08s linear;
+        }
+
+        #rocket-to-top {
+            position: fixed;
+            bottom: 1.75rem;
+            right: 1.75rem;
+            z-index: 90;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            background-color: #ffffff;
+            color: #000000;
+            border: 1.5px solid #000000;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #rocket-to-top.show-rocket {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #rocket-to-top:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        #rocket-to-top:hover i {
+            transform: translateY(-3px) rotate(-45deg);
+        }
+
+        /* ==========================================================================
+           4. CUSTOM INTERACTIVE CURSOR FOLLOWER (Desktop / Fine Pointer Only)
+           ========================================================================== */
+        @media (pointer: fine) {
+            #cursor-ring {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 34px;
+                height: 34px;
+                border: 1.5px solid #000000;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9998;
+                transform: translate(-50%, -50%);
+                transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease;
+            }
+
+            #cursor-dot {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 6px;
+                height: 6px;
+                background-color: #000000;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9998;
+                transform: translate(-50%, -50%);
+            }
+
+            #cursor-ring.cursor-expanded {
+                width: 54px;
+                height: 54px;
+                background-color: rgba(0, 0, 0, 0.05);
+                border-color: #000000;
+            }
+        }
+
+        @media (pointer: coarse) {
+            #cursor-ring, #cursor-dot {
+                display: none !important;
+            }
+        }
+
+        /* ==========================================================================
+           5. 3D CARD FLIP BIO TOGGLE (EN / JP) — CSS Grid Stack Prevents Clipping
+           ========================================================================== */
+        .bio-perspective {
+            perspective: 1200px;
+            -webkit-perspective: 1200px;
+        }
+
+        .bio-flip-inner {
+            display: grid;
+            position: relative;
+            width: 100%;
+            transition: transform 0.72s cubic-bezier(0.28, 0.85, 0.32, 1.08);
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .bio-flip-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .bio-face {
+            grid-area: 1 / 1;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 310px;
+        }
+
+        .bio-face-front {
+            transform: rotateY(0deg) translateZ(1px);
+            -webkit-transform: rotateY(0deg) translateZ(1px);
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        .bio-face-back {
+            transform: rotateY(180deg) translateZ(1px);
+            -webkit-transform: rotateY(180deg) translateZ(1px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bio-flip-inner.is-flipped .bio-face-front {
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bio-flip-inner.is-flipped .bio-face-back {
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        /* ==========================================================================
+           6. TYPEWRITER CURSOR BLINK
+           ========================================================================== */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.15em;
+            background-color: #000000;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blinkCursor 0.85s steps(1, end) infinite;
+        }
+
+        .typewriter-cursor.is-typing {
+            animation: none;
+            opacity: 1;
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* ==========================================================================
+           7. 3D TILT PROJECT CARDS & INTERACTIVE 3D MODEL VIEWPORT
+           ========================================================================== */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+            will-change: transform;
+            position: relative;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .tilt-card-content {
+            transform: translateZ(16px);
+        }
+
+        .tilt-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.03), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .tilt-card:hover .tilt-glare {
+            opacity: 1;
+        }
+
+        /* Light studio backdrop keeps fallback visible until WebGL actually paints */
+        .model-viewer {
+            position: relative;
+            width: 100%;
+            height: 13rem;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1.5px solid #000000;
+            background-color: #dcdcdc;
+        }
+
+        .model-viewer img {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background-color: #dcdcdc;
+        }
+
+        .model-viewer .viewer-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            color: #111827;
+            font: 600 0.75rem/1.3 'JetBrains Mono', monospace;
+        }
+
+        .model-viewer iframe {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            background-color: transparent;
+            transition: opacity 0.25s ease;
+        }
+
+        /* Locked state blocks dragging, rotating, zooming, and iframe clicks */
+        .model-viewer.is-locked iframe {
+            pointer-events: none;
+        }
+
+        /* Transparent shield keeps page scrolling smooth until user unlocks 3D */
+        .model-viewer .viewer-lock-shield {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            background: transparent;
+            touch-action: pan-y;
+            cursor: default;
+        }
+
+        .model-viewer.is-live .viewer-lock-shield {
+            display: none;
+        }
+
+        /* Top-left badge: compact on static thumbnail, expands to cover Sketchfab author avatar when iframe is active */
+        .model-viewer .viewer-badge-cover {
+            position: absolute;
+            top: 0.625rem;
+            left: 0.625rem;
+            z-index: 12;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.625rem;
+            border-radius: 0.45rem;
+            font: 600 11px/1 'JetBrains Mono', monospace;
+            background-color: #ffffff;
+            color: #000000;
+            border: 1px solid #000000;
+            pointer-events: none;
+            transition: padding 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .model-viewer.is-iframe-active .viewer-badge-cover {
+            top: 6px;
+            left: 6px;
+            height: 46px;
+            min-width: 88px;
+            padding: 0 0.75rem;
+            border-radius: 0.6rem;
+            border-width: 1.5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+            pointer-events: auto;
+            cursor: default;
+        }
+
+        /* Top-right mask covers Sketchfab share/close icons when a locked fallback iframe is visible */
+        .model-viewer .viewer-tr-mask {
+            display: none;
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            z-index: 11;
+            height: 46px;
+            min-width: 88px;
+            padding: 0 0.75rem;
+            border-radius: 0.6rem;
+            font: 600 11px/1 'JetBrains Mono', monospace;
+            background-color: #ffffff;
+            color: #000000;
+            border: 1.5px solid #000000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            pointer-events: auto;
+            cursor: default;
+        }
+
+        .model-viewer.is-iframe-active.is-locked .viewer-tr-mask {
+            display: inline-flex;
+        }
+
+        /* Toggle button sits bottom-right when locked, moves top-right (sized to cleanly mask share/close icons) when live */
+        .model-viewer .viewer-toggle-btn {
+            position: absolute;
+            bottom: 0.625rem;
+            right: 0.625rem;
+            z-index: 12;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+        }
+
+        .model-viewer.is-live .viewer-toggle-btn {
+            bottom: auto;
+            top: 6px;
+            right: 6px;
+            height: 46px;
+            min-width: 96px;
+            padding: 0 0.85rem;
+            border-radius: 0.6rem;
+            border-width: 1.5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Consistent minimal icon banner for Games & GitHub Repos */
+        .preview-banner {
+            position: relative;
+            width: 100%;
+            height: 13rem;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1.5px solid #000000;
+            background:
+                radial-gradient(circle at 80% 20%, #f3f4f6 0%, transparent 55%),
+                linear-gradient(135deg, #fafafa 0%, #f3f4f6 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            text-align: center;
+        }
+
+        .preview-banner .banner-icon {
+            font-size: 2.35rem;
+            color: #000000;
+        }
+
+        /* ==========================================================================
+           8. SAFE SCROLL-TRIGGERED REVEAL ANIMATIONS (Visible By Default!)
+           Hidden ONLY when JS adds `.js-reveal-ready` to <html> so the page
+           can NEVER turn blank white if JavaScript fails or is blocked.
+           ========================================================================== */
+        .reveal-item {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html.js-reveal-ready .reveal-item:not(.revealed) {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+
+        html.js-reveal-ready .reveal-item.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           9. PURE WHITE & BLACK UTILITY SURFACES
+           ========================================================================== */
+        .theme-surface {
+            background-color: #ffffff;
+            border: 1.5px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .theme-surface:hover {
+            border-color: #000000;
+        }
+
+        .theme-nav {
+            background-color: rgba(255, 255, 255, 0.96);
+            border-bottom: 1.5px solid var(--border-color);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Explicit theme button & contrast rules (prevents sticky hover on touchscreens) */
+        #theme-toggle-btn {
+            background-color: #ffffff;
+            color: #000000;
+            border: 1.5px solid #000000;
+            transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        :root[data-theme="ink-blueprint"] #theme-toggle-btn {
+            background-color: #000000;
+            color: #ffffff;
+            border-color: #000000;
+            box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.28);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            #theme-toggle-btn:hover {
+                background-color: #000000;
+                color: #ffffff;
+                transform: translateY(-1px);
+            }
+
+            :root[data-theme="ink-blueprint"] #theme-toggle-btn:hover {
+                background-color: #ffffff;
+                color: #000000;
+            }
+        }
+
+        :root[data-theme="ink-blueprint"] .theme-surface {
+            border-color: #000000;
+            border-width: 2px;
+            box-shadow: 5px 5px 0px #000000;
+        }
+
+        :root[data-theme="ink-blueprint"] .theme-nav {
+            border-bottom: 2px solid #000000;
+        }
+
+        :root[data-theme="ink-blueprint"] .roadmap-node,
+        :root[data-theme="ink-blueprint"] .magnetic-item,
+        :root[data-theme="ink-blueprint"] .border-gray-200,
+        :root[data-theme="ink-blueprint"] .border-gray-300 {
+            border-color: #000000 !important;
+        }
+
+        :root[data-theme="ink-blueprint"] .roadmap-node {
+            box-shadow: 3px 3px 0px #000000;
+        }
+
+        :root[data-theme="ink-blueprint"] .filter-btn {
+            border-color: #000000;
+        }
+
+        .theme-badge-dark {
+            background-color: #000000;
+            color: #ffffff;
+            border: 1px solid #000000;
+        }
+
+        .btn-black-solid {
+            background-color: #000000;
+            color: #ffffff;
+            border: 1.5px solid #000000;
+            transition: all 0.25s ease;
+        }
+
+        .btn-black-solid:hover {
+            background-color: #ffffff;
+            color: #000000;
+            transform: translateY(-2px);
+        }
+
+        .btn-white-outline {
+            background-color: #ffffff;
+            color: #000000;
+            border: 1.5px solid #000000;
+            transition: all 0.25s ease;
+        }
+
+        .btn-white-outline:hover {
+            background-color: #000000;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Expandable Drawer Transition */
+        .expandable-body {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transition: max-height 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+                        opacity 0.3s ease,
+                        margin-top 0.3s ease,
+                        padding-top 0.3s ease,
+                        padding-bottom 0.3s ease;
+        }
+
+        /* Remove residual Tailwind margin, padding & border while collapsed */
+        .expandable-body:not(.open) {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            border-top-width: 0 !important;
+        }
+
+        .expandable-body.open {
+            max-height: 800px;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Badge Styling */
+        .theme-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            border: 1px solid #000000;
+        }
+
+        /* Magnetic Social Item */
+        .magnetic-item {
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+            will-change: transform;
+            background-color: #ffffff;
+        }
+
+        .magnetic-item:hover {
+            border-color: #000000 !important;
+            box-shadow: 3px 3px 0px #000000;
+        }
+
+        /* Project Filtering Transition */
+        .project-item {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .project-item.hidden-project {
+            display: none;
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            #sakura-canvas {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-black selection:bg-black selection:text-white">
+
+    <!-- Zero-JS Loader Dismissal Checkbox (must stay directly before #bilingual-loader) -->
+    <input type="checkbox" id="enter-site" class="sr-only-toggle" aria-hidden="true">
+
+    <!-- Falling Pink Sakura Petals Background Layer (click-through, pure white bg untouched) -->
+    <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+    <!-- ==========================================================================
+         BILINGUAL GREETING LOADER (Welcome / こんにちは)
+         ========================================================================== -->
+    <div id="bilingual-loader" role="status" aria-live="polite">
+        <div class="text-center px-6 max-w-lg bg-white">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono-code uppercase tracking-widest mb-4 theme-badge">
+                <span class="w-2 h-2 rounded-full bg-black animate-ping"></span>
+                Game Developer Student Portfolio
+            </div>
+            <h1 class="loader-kanji text-4xl sm:text-6xl font-bold tracking-tight mb-2 text-black">
+                こんにちは
+            </h1>
+            <p class="text-lg sm:text-xl font-medium tracking-wide mb-6 text-black">
+                Welcome &bull; <span class="font-mono-code text-sm">Konnichiwa</span>
+            </p>
+            <p class="text-xs sm:text-sm mb-6 text-gray-700">
+                Loading Dushyant Yadav's Game Development, 3D Modeling &amp; Programming Portfolio...
+            </p>
+            <!-- Smooth CSS + JS Loader Progress Bar -->
+            <div class="w-56 sm:w-64 h-1.5 bg-white rounded-full overflow-hidden mx-auto mb-5 border border-black">
+                <div id="loader-bar" class="h-full bg-black"></div>
+            </div>
+            <label for="enter-site" id="skip-loader-btn" role="button" tabindex="0" class="text-xs font-mono-code underline text-black hover:opacity-70 transition cursor-pointer inline-block">
+                Enter Portfolio Immediately &rarr;
+            </label>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         TOP SCROLL PROGRESS BAR
+         ========================================================================== -->
+    <div id="scroll-progress-bar"></div>
+
+    <!-- ==========================================================================
+         CUSTOM INTERACTIVE CURSOR FOLLOWER (Desktop / Fine Pointer Only)
+         ========================================================================== -->
+    <div id="cursor-ring"></div>
+    <div id="cursor-dot"></div>
+
+    <!-- ==========================================================================
+         NAVIGATION HEADER + MINIMALIST CONTRAST SWITCHER (100% White BG)
+         ========================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 theme-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Identity -->
+            <a href="#hero" class="flex items-center gap-3 group interactive-el">
+                <div class="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center font-bold text-lg border-2 border-black bg-white text-black transition-transform group-hover:scale-105">
+                    DY
+                </div>
+                <div>
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight block leading-none text-black">Dushyant Yadav</span>
+                    <span class="font-mono-code text-[11px] block mt-1 text-gray-700">Game Dev &amp; 3D Learner</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-black" aria-label="Main navigation">
+                <a href="#about" class="hover:underline underline-offset-4 transition interactive-el">About</a>
+                <a href="#learning-journey" class="hover:underline underline-offset-4 transition interactive-el">Skills &amp; Study</a>
+                <a href="#roadmap" class="hover:underline underline-offset-4 transition interactive-el">Learning Roadmap</a>
+                <a href="#projects" class="hover:underline underline-offset-4 transition interactive-el">Projects</a>
+                <a href="#philosophy" class="hover:underline underline-offset-4 transition interactive-el">Philosophy &amp; FAQ</a>
+                <a href="#contact" class="hover:underline underline-offset-4 transition interactive-el">Contact</a>
+            </nav>
+
+            <!-- Contrast Style Toggle & Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle-btn" type="button" aria-pressed="false" aria-label="Switch Border Contrast Style" class="interactive-el flex items-center gap-2 px-3 py-2 sm:px-3.5 rounded-xl text-xs font-mono-code font-semibold cursor-pointer">
+                    <i id="theme-icon" class="fa-solid fa-sliders"></i>
+                    <span id="theme-label" class="hidden sm:inline">Pure White Studio</span>
+                    <span id="theme-label-short" class="sm:hidden">Studio</span>
+                </button>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden interactive-el p-2.5 rounded-xl border border-black bg-white text-black">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-5 space-y-2 border-t border-black bg-white text-black">
+            <a href="#about" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 mobile-link">About &amp; Bilingual Bio</a>
+            <a href="#learning-journey" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 mobile-link">Learning Journey (Python, C, Web)</a>
+            <a href="#roadmap" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 mobile-link">Game Dev Learning Roadmap</a>
+            <a href="#projects" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 mobile-link">3D Models &amp; Game Prototypes</a>
+            <a href="#philosophy" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 mobile-link">Game Dev Philosophy &amp; FAQ</a>
+            <a href="#contact" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 mobile-link">Contact &amp; Links</a>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         MAIN CONTENT CONTAINER (100% Solid Pure White Background)
+         ========================================================================== -->
+    <main class="relative z-10 pt-24 sm:pt-28 pb-20 bg-white">
+
+        <!-- ======================================================================
+             HERO SECTION (EN/JP Bio Toggle, Typewriter, Magnetic Dock, Email Copy)
+             ====================================================================== -->
+        <section id="hero" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 bg-white">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+                <!-- Left Column: Intro, Typewriter, Magnetic Dock, Email Copy -->
+                <div class="lg:col-span-7 space-y-6 reveal-item">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono-code theme-badge">
+                        <i class="fa-solid fa-code"></i>
+                        <span>High School Student &bull; Self-Motivated Game Dev Learner</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-sm sm:text-base font-mono-code uppercase tracking-wider text-black font-semibold">
+                            Hello &bull; 初めまして (Hajimemashite)
+                        </p>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-black">
+                            I am <span class="underline decoration-2 underline-offset-8">Dushyant Yadav</span>
+                        </h1>
+                        <!-- ALPHABET-BY-ALPHABET TYPEWRITER HERO SUBTITLE -->
+                        <div class="min-h-[3.2rem] sm:min-h-[2.75rem] flex flex-wrap items-center text-lg sm:text-2xl font-medium text-gray-800">
+                            <span class="mr-2">A student &amp;</span>
+                            <span><span id="typewriter-text" class="font-bold text-black">Aspiring Game Developer</span><span id="typewriter-cursor" class="typewriter-cursor" aria-hidden="true"></span></span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-base leading-relaxed max-w-2xl text-gray-800">
+                        I am a passionate high school student building a strong foundation in <strong class="text-black">Game Development</strong> from the ground up. Rather than claiming mastery, I approach programming and 3D creation with curiosity, humility, and daily practice—steadily developing my skills in <span class="font-mono-code text-xs px-2 py-0.5 rounded border border-black bg-white text-black font-medium">Python</span>, <span class="font-mono-code text-xs px-2 py-0.5 rounded border border-black bg-white text-black font-medium">C</span>, <span class="font-mono-code text-xs px-2 py-0.5 rounded border border-black bg-white text-black font-medium">Web Coding</span>, and <span class="font-mono-code text-xs px-2 py-0.5 rounded border border-black bg-white text-black font-medium">3D Modeling</span>.
+                    </p>
+
+                    <!-- Primary Action Buttons & One-Click Email Copy -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#projects" class="interactive-el btn-black-solid px-6 py-3.5 rounded-xl font-medium text-sm inline-flex items-center gap-2.5">
+                            <i class="fa-solid fa-cubes"></i>
+                            <span>Explore My Work</span>
+                        </a>
+
+                        <a href="#roadmap" class="interactive-el btn-white-outline px-5 py-3.5 rounded-xl font-medium text-sm inline-flex items-center gap-2">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>Learning Roadmap</span>
+                        </a>
+
+                        <!-- One-Click Email Copy Button -->
+                        <button type="button" data-copy-email class="interactive-el px-4 py-3.5 rounded-xl font-mono-code text-xs sm:text-sm inline-flex items-center gap-2.5 border border-black bg-white text-black transition hover:bg-black hover:text-white cursor-pointer group" title="Click to copy email address">
+                            <i class="fa-regular fa-envelope group-hover:scale-110 transition"></i>
+                            <span>raodev1603@gmail.com</span>
+                            <i class="fa-regular fa-copy text-xs opacity-80"></i>
+                        </button>
+                    </div>
+
+                    <!-- MAGNETIC SOCIAL DOCK (Verified Direct Links) -->
+                    <div class="pt-3">
+                        <p class="text-xs font-mono-code uppercase tracking-wider mb-3 text-gray-700 font-semibold">
+                            Verified Profiles &amp; Creative Repositories (Hover for Magnetic Pull):
+                        </p>
+                        <div class="inline-flex flex-wrap items-center gap-3 p-3 rounded-2xl theme-surface bg-white">
+                            <!-- Sketchfab -->
+                            <a href="https://sketchfab.com/DUSHYANTYADAV" target="_blank" rel="noopener noreferrer" class="magnetic-item interactive-el flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-black text-xs sm:text-sm font-medium transition">
+                                <i class="fa-solid fa-cube text-black text-base"></i>
+                                <div>
+                                    <span class="block leading-none font-bold">Sketchfab</span>
+                                    <span class="text-[10px] font-mono-code text-gray-700">@DUSHYANTYADAV</span>
+                                </div>
+                            </a>
+                            <!-- Itch.io -->
+                            <a href="https://dushyantyadav.itch.io" target="_blank" rel="noopener noreferrer" class="magnetic-item interactive-el flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-black text-xs sm:text-sm font-medium transition">
+                                <i class="fa-solid fa-gamepad text-black text-base"></i>
+                                <div>
+                                    <span class="block leading-none font-bold">Itch.io</span>
+                                    <span class="text-[10px] font-mono-code text-gray-700">dushyantyadav</span>
+                                </div>
+                            </a>
+                            <!-- GitHub -->
+                            <a href="https://github.com/DUSHYANT-YADAV-GAMEDEV" target="_blank" rel="noopener noreferrer" class="magnetic-item interactive-el flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-black text-xs sm:text-sm font-medium transition">
+                                <i class="fa-brands fa-github text-black text-base"></i>
+                                <div>
+                                    <span class="block leading-none font-bold">GitHub</span>
+                                    <span class="text-[10px] font-mono-code text-gray-700">GAMEDEV</span>
+                                </div>
+                            </a>
+                            <!-- LinkedIn -->
+                            <a href="https://www.linkedin.com/in/dushyant-yadav-63493138b" target="_blank" rel="noopener noreferrer" class="magnetic-item interactive-el flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-black text-xs sm:text-sm font-medium transition">
+                                <i class="fa-brands fa-linkedin text-black text-base"></i>
+                                <div>
+                                    <span class="block leading-none font-bold">LinkedIn</span>
+                                    <span class="text-[10px] font-mono-code text-gray-700">Dushyant Yadav</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: ENGLISH / JAPANESE (EN/JP) BIO TOGGLE CARD -->
+                <div id="about" class="lg:col-span-5 reveal-item">
+                    <div class="theme-surface rounded-2xl p-5 sm:p-6 bg-white">
+                        <!-- Top Bar with EN/JP Switch (student_profile.md removed) -->
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-200">
+                            <div class="flex items-center gap-2" aria-hidden="true">
+                                <span class="w-3 h-3 rounded-full border border-black bg-white"></span>
+                                <span class="w-3 h-3 rounded-full border border-black bg-gray-300"></span>
+                                <span class="w-3 h-3 rounded-full border border-black bg-black"></span>
+                            </div>
+
+                            <!-- Clickable EN / JP Switch -->
+                            <button id="bio-lang-toggle" type="button" class="interactive-el flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono-code font-semibold border border-black bg-white text-black hover:bg-black hover:text-white transition cursor-pointer">
+                                <i class="fa-solid fa-language text-sm"></i>
+                                <span id="bio-toggle-label">Switch to 日本語 (JP)</span>
+                            </button>
+                        </div>
+
+                        <!-- 3D Flip Container (CSS Grid Stack ensures zero clipping on mobile) -->
+                        <div class="bio-perspective">
+                            <div id="bio-flip-card" class="bio-flip-inner">
+
+                                <!-- FRONT FACE: ENGLISH BIO -->
+                                <div id="bio-face-en" class="bio-face bio-face-front p-2 bg-white text-black" aria-hidden="false">
+                                    <div class="space-y-3">
+                                        <div class="inline-block px-2.5 py-1 rounded text-[11px] font-mono-code theme-badge">
+                                            English Introduction &bull; Learner Profile
+                                        </div>
+                                        <h2 class="text-xl font-bold text-black">About My Game Dev Journey</h2>
+                                        <p class="text-sm leading-relaxed text-gray-800">
+                                            Hello! My name is <strong class="text-black">Dushyant Yadav</strong>. I am a dedicated high school student and self-motivated learner with a deep passion for <strong class="text-black">Game Development, Programming, and 3D Digital Art</strong>.
+                                        </p>
+                                        <p class="text-sm leading-relaxed text-gray-800">
+                                            I view myself as an enthusiastic student who loves learning how games work from the ground up. Every day, I practice core programming logic in <strong class="text-black">Python</strong> and <strong class="text-black">C</strong>, build interactive user interfaces with <strong class="text-black">Web Coding</strong>, and create 3D models on Sketchfab alongside playable prototypes on Itch.io.
+                                        </p>
+                                    </div>
+
+                                    <div class="pt-4 mt-4 border-t border-gray-200 flex items-center justify-between gap-2 text-xs font-mono-code text-gray-700">
+                                        <span>Mindset: Shoshin (初心 - Beginner's Mind)</span>
+                                        <button type="button" class="bio-flip-link text-black font-bold underline cursor-pointer shrink-0">Flip to JP &rarr;</button>
+                                    </div>
+                                </div>
+
+                                <!-- BACK FACE: POLITE JAPANESE (DESU/MASU) BIO -->
+                                <div id="bio-face-jp" class="bio-face bio-face-back p-2 bg-white text-black" aria-hidden="true" lang="ja">
+                                    <div class="space-y-3">
+                                        <div class="inline-block px-2.5 py-1 rounded text-[11px] font-mono-code theme-badge">
+                                            日本語の自己紹介 &bull; 丁寧語 (Desu/Masu Form)
+                                        </div>
+                                        <h2 class="text-lg sm:text-xl font-bold text-black">自己紹介（ゲーム開発の学習）</h2>
+                                        <p class="text-sm leading-relaxed text-gray-800">
+                                            初めまして。<strong class="text-black">ドゥシャント・ヤダヴ (Dushyant Yadav)</strong> と申します。ゲーム開発とプログラミングに強い情熱を持つ高校生です。
+                                        </p>
+                                        <p class="text-sm leading-relaxed text-gray-800">
+                                            私はまだ学習途上の学生ですが、「初心」を大切にし、毎日コツコツと基礎を積み重ねています。現在は<strong class="text-black">Python</strong>や<strong class="text-black">C言語</strong>の論理構築、<strong class="text-black">Web制作</strong>、そして3Dモデリングやゲーム試作を独学で学びながら、より良い作品を作れるよう日々練習しております。どうぞよろしくお願いいたします。
+                                        </p>
+                                        <p class="text-[11px] font-mono-code text-gray-600">
+                                            Romaji: Hajimemashite. Dushyant Yadav to moushimasu. Geemu kaihatsu to puroguramingu ni tsuyoi jounetsu wo motsu koukousei desu.
+                                        </p>
+                                    </div>
+
+                                    <div class="pt-3 mt-4 border-t border-gray-200 flex items-center justify-between gap-2 text-xs font-mono-code text-gray-700">
+                                        <span>姿勢：継続は力なり (Consistency)</span>
+                                        <button type="button" class="bio-flip-link text-black font-bold underline cursor-pointer shrink-0" tabindex="-1">&larr; Flip to EN</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             CLICKABLE "LEARNING JOURNEY" SKILL CARDS
+             (Authentic student progress — NO fake 90% mastery bars)
+             ====================================================================== -->
+        <section id="learning-journey" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 bg-white">
+            <div class="reveal-item text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-mono-code uppercase tracking-widest px-3 py-1 rounded-full theme-badge">
+                    Foundations &amp; Daily Practice
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-3 text-black">My Active Learning Journey</h2>
+                <p class="text-sm sm:text-base mt-2 text-gray-800">
+                    Instead of arbitrary percentage bars, these interactive cards show <strong class="text-black">what I am actively studying right now</strong>, the concepts I practice, and how each subject builds my foundation in Game Development. <em>Click any card below to toggle my study notes.</em>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start reveal-item">
+
+                <!-- SKILL CARD 1: PYTHON -->
+                <div class="theme-surface rounded-2xl p-6 transition-all duration-300 cursor-pointer interactive-el bg-white" onclick="toggleSkillCard('skill-python')">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-white text-black border-2 border-black">
+                                <i class="fa-brands fa-python"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-mono-code uppercase tracking-wider px-2 py-0.5 rounded theme-badge">Core Logic</span>
+                                <h3 class="text-xl font-bold mt-1 text-black">Python Programming</h3>
+                            </div>
+                        </div>
+                        <button type="button" aria-label="Expand Python learning details" aria-expanded="true" class="w-8 h-8 rounded-lg flex items-center justify-center border border-black bg-white text-black transition-transform duration-300" id="icon-skill-python" style="transform: rotate(180deg);">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-sm mt-4 text-gray-800">
+                        Building algorithmic thinking, clean syntax habits, and problem-solving logic for game scripting and tools.
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md border border-gray-300 bg-white text-black">Control Flow &amp; Loops</span>
+                        <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md border border-gray-300 bg-white text-black">Functions &amp; Modularity</span>
+                        <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md border border-gray-300 bg-white text-black">Lists &amp; Dictionaries</span>
+                    </div>
+
+                    <!-- Expandable Details -->
+                    <div id="skill-python" class="expandable-body open mt-4 pt-4 border-t border-gray-200">
+                        <h4 class="text-xs font-mono-code uppercase tracking-wider mb-2 text-black font-bold">
+                            Current Study Focus &amp; Practice:
+                        </h4>
+                        <ul class="text-xs sm:text-sm space-y-2 text-gray-800">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-black mt-1"></i>
+                                <span><strong class="text-black">Logic Building:</strong> Writing loops, conditional branches, and state-tracking algorithms used in turn-based and arcade game loops.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-black mt-1"></i>
+                                <span><strong class="text-black">Data Structures:</strong> Organizing inventory systems and coordinate grids using nested lists, tuples, and dictionaries.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-book-open text-black mt-1"></i>
+                                <span><strong class="text-black">Next Milestone:</strong> Strengthening Object-Oriented Programming (classes &amp; inheritance) for reusable game entities and Blender Python scripting.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- SKILL CARD 2: C LANGUAGE -->
+                <div class="theme-surface rounded-2xl p-6 transition-all duration-300 cursor-pointer interactive-el bg-white" onclick="toggleSkillCard('skill-c')">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-white text-black border-2 border-black font-mono-code font-bold">
+                                C
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-mono-code uppercase tracking-wider px-2 py-0.5 rounded theme-badge">Low-Level Foundation</span>
+                                <h3 class="text-xl font-bold mt-1 text-black">C Programming</h3>
+                            </div>
+                        </div>
+                        <button type="button" aria-label="Expand C learning details" aria-expanded="true" class="w-8 h-8 rounded-lg flex items-center justify-center border border-black bg-white text-black transition-transform duration-300" id="icon-skill-c" style="transform: rotate(180deg);">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-sm mt-4 text-gray-800">
+                        Understanding how computers manage memory, data types, and performance—essential preparation for C++ and C# game engines.
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md border border-gray-300 bg-white text-black">Memory &amp; Pointers Intro</span>
+                        <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md border border-gray-300 bg-white text-black">Arrays &amp; Structs</span>
+                        <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md border border-gray-300 bg-white text-black">Static Typing</span>
+                    </div>
+
+                    <!-- Expandable Details -->
+                    <div id="skill-c" class="expandable-body open mt-4 pt-4 border-t border-gray-200">
+                        <h4 class="text-xs font-mono-code uppercase tracking-wider mb-2 text-black font-bold">
+                            Current Study Focus &amp; Practice:
+                        </h4>
+                        <ul class="text-xs sm:text-sm space-y-2 text-gray-800">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-black mt-1"></i>
+                                <span><strong class="text-black">Structured Thinking:</strong> Working with strict data types, arrays, strings, and custom <code>struct</code> definitions to model player stats.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-black mt-1"></i>
+                                <span><strong class="text-black">Memory Fundamentals:</strong> Learning how variables reside in memory and practicing pointer syntax and address manipulation.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-book-open text-black mt-1"></i>
+                                <span><strong class="text-black">Engine Readiness:</strong> Building a strong C foundation to transition smoothly into C++ and C# for modern game engines.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- SKILL CARD 3: WEB CODING & 3D WORKFLOW -->
+                <div class="theme-surface rounded-2xl p-6 transition-all duration-300 cursor-pointer interactive-el bg-white" onclick="toggleSkillCard('skill-web')">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-white text-black border-2 border-black">
+                                <i class="fa-solid fa-cube"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-mono-code uppercase tracking-wider px-2 py-0.5 rounded theme-badge">Interactive UI &amp; 3D</span>
+                                <h3 class="text-xl font-bold mt-1 text-black">Web Coding &amp; 3D Art</h3>
+                            </div>
+                        </div>
+                        <button type="button" aria-label="Expand Web Coding details" aria-expanded="true" class="w-8 h-8 rounded-lg flex items-center justify-center border border-black bg-white text-black transition-transform duration-300" id="icon-skill-web" style="transform: rotate(180deg);">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-sm mt-4 text-gray-800">
+                        Combining HTML5, CSS3, and JavaScript interactivity with 3D asset creation on Sketchfab and game prototyping on Itch.io.
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md border border-gray-300 bg-white text-black">HTML5 / CSS3 / JS</span>
+                        <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md border border-gray-300 bg-white text-black">DOM Events &amp; UI</span>
+                        <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md border border-gray-300 bg-white text-black">3D Low-Poly Modeling</span>
+                    </div>
+
+                    <!-- Expandable Details -->
+                    <div id="skill-web" class="expandable-body open mt-4 pt-4 border-t border-gray-200">
+                        <h4 class="text-xs font-mono-code uppercase tracking-wider mb-2 text-black font-bold">
+                            Current Study Focus &amp; Practice:
+                        </h4>
+                        <ul class="text-xs sm:text-sm space-y-2 text-gray-800">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-black mt-1"></i>
+                                <span><strong class="text-black">Interactive UI/UX:</strong> Translating user input (mouse coordinates, clicks, state toggles) into responsive visual feedback—like a game HUD.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-black mt-1"></i>
+                                <span><strong class="text-black">3D Asset Pipeline:</strong> Creating and publishing 3D models on Sketchfab while studying clean topology, UV mapping, and lighting.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-book-open text-black mt-1"></i>
+                                <span><strong class="text-black">Prototyping Habit:</strong> Uploading playable experiments to Itch.io to gather feedback and improve iteration discipline.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             INTERACTIVE GAME DEV LEARNING ROADMAP
+             ====================================================================== -->
+        <section id="roadmap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 bg-white">
+            <div class="reveal-item text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-mono-code uppercase tracking-widest px-3 py-1 rounded-full theme-badge">
+                    Step-by-Step Progression
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-3 text-black">Interactive Game Dev Learning Roadmap</h2>
+                <p class="text-sm sm:text-base mt-2 text-gray-800">
+                    Click any milestone node below to inspect my structured roadmap for mastering programming, 3D asset creation, and game engine architecture.
+                </p>
+            </div>
+
+            <!-- Interactive Timeline Selector Nodes -->
+            <div class="reveal-item grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <button type="button" onclick="selectRoadmapStage(0)" id="roadmap-btn-0" class="roadmap-node interactive-el text-left p-4 rounded-2xl border-2 border-black bg-white text-black transition-all cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded theme-badge">Stage 01 &bull; Foundation</span>
+                        <i class="fa-solid fa-terminal text-black"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-black">1. Core Programming</h3>
+                    <p class="text-xs mt-1 text-gray-700">Python, C &amp; Web Coding Logic</p>
+                </button>
+
+                <button type="button" onclick="selectRoadmapStage(1)" id="roadmap-btn-1" class="roadmap-node interactive-el text-left p-4 rounded-2xl border border-gray-300 bg-white text-black transition-all cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded theme-badge">Stage 02 &bull; 3D Pipeline</span>
+                        <i class="fa-solid fa-cube text-black"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-black">2. 3D Modeling &amp; Assets</h3>
+                    <p class="text-xs mt-1 text-gray-700">Topology, UV Mapping &amp; Sketchfab</p>
+                </button>
+
+                <button type="button" onclick="selectRoadmapStage(2)" id="roadmap-btn-2" class="roadmap-node interactive-el text-left p-4 rounded-2xl border border-gray-300 bg-white text-black transition-all cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded theme-badge">Stage 03 &bull; Prototyping</span>
+                        <i class="fa-solid fa-gamepad text-black"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-black">3. Game Engine &amp; Loops</h3>
+                    <p class="text-xs mt-1 text-gray-700">Gameplay Mechanics &amp; Itch.io Builds</p>
+                </button>
+
+                <button type="button" onclick="selectRoadmapStage(3)" id="roadmap-btn-3" class="roadmap-node interactive-el text-left p-4 rounded-2xl border border-gray-300 bg-white text-black transition-all cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded theme-badge">Stage 04 &bull; Long-Term</span>
+                        <i class="fa-solid fa-rocket text-black"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-black">4. Future Game Dev Career</h3>
+                    <p class="text-xs mt-1 text-gray-700">Complete Games &amp; Studio Production</p>
+                </button>
+            </div>
+
+            <!-- Dynamic Roadmap Detail Display Panel (Stage 01 default markup included for instant load) -->
+            <div id="roadmap-detail-panel" class="reveal-item theme-surface rounded-2xl p-6 sm:p-8 transition-all duration-300 bg-white text-black">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-gray-200">
+                    <div>
+                        <span class="text-xs font-mono-code uppercase tracking-wider text-black font-bold">Stage 01 &bull; Core Programming Foundation</span>
+                        <h3 class="text-xl sm:text-2xl font-bold mt-1 text-black">Building Logic &amp; Memory Fundamentals in Python, C &amp; Web</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-mono-code theme-badge">プログラミングの基礎固め &bull; Active Daily Practice</span>
+                </div>
+                <p class="text-sm sm:text-base leading-relaxed mb-5 text-gray-800">
+                    Focusing on daily disciplined practice in Python, C, and Web Coding so that I build strong algorithmic thinking and clean code structure.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl border border-gray-300 bg-white flex items-start gap-3 text-xs sm:text-sm">
+                        <i class="fa-solid fa-circle-check text-black mt-1"></i>
+                        <span class="text-black">Practicing control flow, loops, modular functions, and data structures in Python.</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl border border-gray-300 bg-white flex items-start gap-3 text-xs sm:text-sm">
+                        <i class="fa-solid fa-circle-check text-black mt-1"></i>
+                        <span class="text-black">Studying low-level programming concepts (arrays, structs, memory addressing, pointers) in C.</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl border border-gray-300 bg-white flex items-start gap-3 text-xs sm:text-sm">
+                        <i class="fa-solid fa-circle-check text-black mt-1"></i>
+                        <span class="text-black">Creating interactive HTML5 and Vanilla JS interfaces to understand event loops and coordinate math.</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl border border-gray-300 bg-white flex items-start gap-3 text-xs sm:text-sm">
+                        <i class="fa-solid fa-circle-check text-black mt-1"></i>
+                        <span class="text-black">Applying high school mathematics (vectors, trigonometry, coordinate systems) to code exercises.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TABBED PROJECT SHOWCASE + INTERACTIVE 3D EMBEDS + TILT CARDS + MODAL
+             (6 Curated Projects: 2 Interactive 3D, 2 Games, 2 GitHub Repos)
+             ====================================================================== -->
+        <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 bg-white">
+            <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-mono-code uppercase tracking-widest px-3 py-1 rounded-full theme-badge">
+                            Hands-On Practice &amp; Repositories
+                        </span>
+                        <span class="text-xs font-mono-code uppercase tracking-wider px-3 py-1 rounded-full theme-badge-dark">
+                            <i class="fa-solid fa-star mr-1.5" aria-hidden="true"></i>Top Work &middot; Featured
+                        </span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-3 text-black">3D Models, Prototypes &amp; Code</h2>
+                    <p class="text-sm sm:text-base mt-2 max-w-2xl text-gray-800">
+                        Interact directly with my <strong class="text-black">Sketchfab</strong> 3D models, play my games on <strong class="text-black">Itch.io</strong>, and inspect featured source repos on <strong class="text-black">GitHub</strong>. Click any card for case-study notes.
+                    </p>
+                </div>
+
+                <!-- TABBED PROJECT SHOWCASE FILTER -->
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+                    <button type="button" onclick="filterProjects('all')" data-filter="all" aria-pressed="true" class="filter-btn interactive-el px-4 py-2 rounded-xl text-xs font-mono-code font-semibold border border-black bg-black text-white transition cursor-pointer">
+                        All Work (6)
+                    </button>
+                    <button type="button" onclick="filterProjects('sketchfab')" data-filter="sketchfab" aria-pressed="false" class="filter-btn interactive-el px-4 py-2 rounded-xl text-xs font-mono-code font-medium border border-gray-300 bg-white text-black transition cursor-pointer">
+                        3D Models (2)
+                    </button>
+                    <button type="button" onclick="filterProjects('itch')" data-filter="itch" aria-pressed="false" class="filter-btn interactive-el px-4 py-2 rounded-xl text-xs font-mono-code font-medium border border-gray-300 bg-white text-black transition cursor-pointer">
+                        Games (2)
+                    </button>
+                    <button type="button" onclick="filterProjects('github')" data-filter="github" aria-pressed="false" class="filter-btn interactive-el px-4 py-2 rounded-xl text-xs font-mono-code font-medium border border-gray-300 bg-white text-black transition cursor-pointer">
+                        Repos (2)
+                    </button>
+                </div>
+            </div>
+
+            <!-- PROJECT CARDS GRID -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-item">
+
+                <!-- ==============================================================
+                     PROJECT CARD 1: SKETCHFAB 3D MODEL - "BUS STOP"
+                     (Static preview visible by default; button unlocks movement)
+                     ============================================================== -->
+                <article data-category="sketchfab" onclick="openProjectModal(0)" class="project-item theme-surface rounded-2xl p-5 cursor-pointer interactive-el flex flex-col justify-between bg-white">
+                    <div>
+                        <div id="model-viewer-bus" class="model-viewer is-locked mb-4" onclick="event.stopPropagation();">
+                            <div id="sketchfab-fallback-bus" class="viewer-fallback">
+                                <i class="fa-solid fa-cube text-3xl text-black"></i>
+                                <span>Bus Stop — 3D Model</span>
+                                <span id="sketchfab-status-bus" class="text-[10px] text-gray-600 font-normal">
+                                    <i class="fa-solid fa-spinner fa-spin mr-1"></i>Loading 3D preview...
+                                </span>
+                            </div>
+                            <img id="sketchfab-thumb-bus"
+                                 alt="Bus Stop — 3D Model preview by Dushyant Yadav"
+                                 referrerpolicy="no-referrer"
+                                 decoding="async"
+                                 class="hidden">
+                            <iframe id="sketchfab-embed-bus"
+                                    title="Bus Stop — 3D Model by Dushyant Yadav"
+                                    data-src="https://sketchfab.com/models/726771c494c849d6a68c87a1fb3a7c66/embed?autostart=1&amp;preload=1&amp;ui_infos=0&amp;ui_stop=0&amp;ui_hint=0&amp;ui_ar=0&amp;ui_annotations=0&amp;ui_theme=dark&amp;dnt=1"
+                                    class="hidden"
+                                    allow="autoplay; fullscreen; xr-spatial-tracking"
+                                    allowfullscreen>
+                            </iframe>
+                            <div class="viewer-lock-shield" aria-hidden="true"></div>
+
+                            <span id="badge-sketchfab-bus" class="viewer-badge-cover">
+                                <i class="fa-solid fa-cube"></i><span>Sketchfab 3D</span>
+                            </span>
+                            <span class="viewer-tr-mask" aria-hidden="true">
+                                <i class="fa-solid fa-lock"></i><span>Locked</span>
+                            </span>
+                            <button type="button"
+                                    id="btn-embed-bus"
+                                    aria-pressed="false"
+                                    onclick="event.stopPropagation(); toggleSketchfabEmbed('bus')"
+                                    class="viewer-toggle-btn interactive-el px-3 py-1.5 rounded-lg text-[11px] font-mono-code font-semibold bg-black text-white border border-black hover:bg-white hover:text-black transition cursor-pointer shadow-sm">
+                                <i class="fa-solid fa-rotate mr-1"></i> Live 3D View
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[11px] font-mono-code text-gray-700 font-semibold">@DUSHYANTYADAV</span>
+                            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded border border-gray-300 bg-white text-black">Interactive 3D</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-black">Bus Stop — Street Diorama</h3>
+                        <p class="text-xs sm:text-sm mt-1.5 text-gray-800">
+                            Urban bus stop shelter and street environment prop focused on hard-surface proportions, clean topology, and lighting readability. Click Live 3D View above to orbit and zoom.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 mt-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code text-black">
+                        <a href="https://sketchfab.com/3d-models/bus-stop-726771c494c849d6a68c87a1fb3a7c66"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           onclick="event.stopPropagation();"
+                           class="interactive-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black bg-black text-white hover:bg-white hover:text-black transition font-semibold">
+                            <i class="fa-solid fa-cube"></i>
+                            <span>Open on Sketchfab</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button type="button"
+                                onclick="event.stopPropagation(); openProjectModal(0);"
+                                class="interactive-el font-bold underline hover:opacity-75 cursor-pointer">
+                            Case Study &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- ==============================================================
+                     PROJECT CARD 2: SKETCHFAB 3D MODEL - "SHRINE TORII GATE"
+                     (Static preview visible by default; button unlocks movement)
+                     ============================================================== -->
+                <article data-category="sketchfab" onclick="openProjectModal(1)" class="project-item theme-surface rounded-2xl p-5 cursor-pointer interactive-el flex flex-col justify-between bg-white">
+                    <div>
+                        <div id="model-viewer-torii" class="model-viewer is-locked mb-4" onclick="event.stopPropagation();">
+                            <div id="sketchfab-fallback-torii" class="viewer-fallback">
+                                <i class="fa-solid fa-torii-gate text-3xl text-black"></i>
+                                <span>Shrine Torii Gate — 3D Model</span>
+                                <span id="sketchfab-status-torii" class="text-[10px] text-gray-600 font-normal">
+                                    <i class="fa-solid fa-spinner fa-spin mr-1"></i>Loading 3D preview...
+                                </span>
+                            </div>
+                            <img id="sketchfab-thumb-torii"
+                                 alt="Shrine Torii Gate (鳥居) — 3D Model preview by Dushyant Yadav"
+                                 referrerpolicy="no-referrer"
+                                 decoding="async"
+                                 class="hidden">
+                            <iframe id="sketchfab-embed-torii"
+                                    title="Shrine Torii Gate (鳥居) — 3D Model by Dushyant Yadav"
+                                    data-src="https://sketchfab.com/models/90963b21c1b84eb0aa26b344c7300e89/embed?autostart=1&amp;preload=1&amp;ui_infos=0&amp;ui_stop=0&amp;ui_hint=0&amp;ui_ar=0&amp;ui_annotations=0&amp;ui_theme=dark&amp;dnt=1"
+                                    class="hidden"
+                                    allow="autoplay; fullscreen; xr-spatial-tracking"
+                                    allowfullscreen>
+                            </iframe>
+                            <div class="viewer-lock-shield" aria-hidden="true"></div>
+
+                            <span id="badge-sketchfab-torii" class="viewer-badge-cover">
+                                <i class="fa-solid fa-cube"></i><span>Sketchfab 3D</span>
+                            </span>
+                            <span class="viewer-tr-mask" aria-hidden="true">
+                                <i class="fa-solid fa-lock"></i><span>Locked</span>
+                            </span>
+                            <button type="button"
+                                    id="btn-embed-torii"
+                                    aria-pressed="false"
+                                    onclick="event.stopPropagation(); toggleSketchfabEmbed('torii')"
+                                    class="viewer-toggle-btn interactive-el px-3 py-1.5 rounded-lg text-[11px] font-mono-code font-semibold bg-black text-white border border-black hover:bg-white hover:text-black transition cursor-pointer shadow-sm">
+                                <i class="fa-solid fa-rotate mr-1"></i> Live 3D View
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[11px] font-mono-code text-gray-700 font-semibold">@DUSHYANTYADAV</span>
+                            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded border border-gray-300 bg-white text-black">Interactive 3D</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-black">Shrine Torii Gate (鳥居)</h3>
+                        <p class="text-xs sm:text-sm mt-1.5 text-gray-800">
+                            Colored Japanese shrine Torii gate 3D asset designed with clean silhouettes, traditional vermilion accents, and game-ready geometry. Click Live 3D View above to inspect.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 mt-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code text-black">
+                        <a href="https://sketchfab.com/3d-models/torii-gate-90963b21c1b84eb0aa26b344c7300e89"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           onclick="event.stopPropagation();"
+                           class="interactive-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black bg-black text-white hover:bg-white hover:text-black transition font-semibold">
+                            <i class="fa-solid fa-cube"></i>
+                            <span>Open on Sketchfab</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button type="button"
+                                onclick="event.stopPropagation(); openProjectModal(1);"
+                                class="interactive-el font-bold underline hover:opacity-75 cursor-pointer">
+                            Case Study &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- ==============================================================
+                     PROJECT CARD 3: ITCH.IO GAME - "FLAPPY BIRD"
+                     (Minimal icon banner matching reference layout & repo cards)
+                     ============================================================== -->
+                <article data-category="itch" onclick="openProjectModal(2)" class="project-item tilt-card theme-surface rounded-2xl p-5 cursor-pointer interactive-el flex flex-col justify-between bg-white">
+                    <div class="tilt-glare"></div>
+                    <div class="tilt-card-content">
+                        <div class="preview-banner mb-4" aria-hidden="true">
+                            <i class="fa-solid fa-gamepad banner-icon"></i>
+                            <span class="px-4 font-mono-code text-xs uppercase tracking-wider text-gray-700 font-semibold">Playable Arcade Build</span>
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md text-[11px] font-mono-code font-semibold bg-white text-black border border-black">
+                                <i class="fa-solid fa-gamepad mr-1"></i> Itch.io Game
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[11px] font-mono-code text-gray-700 font-semibold truncate">dushyantyadav.itch.io/flappy-bird</span>
+                            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded border border-gray-300 bg-white text-black shrink-0">Singleplayer 2D</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-black">Flappy Bird — 2D Retro Game</h3>
+                        <p class="text-xs sm:text-sm mt-1.5 text-gray-800">
+                            Playable 2D retro bird game published on Itch.io featuring jump SFX, retro sprite assets, and updated upper &amp; lower screen boundary game-over logic.
+                        </p>
+                    </div>
+
+                    <div class="tilt-card-content pt-4 mt-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code text-black">
+                        <a href="https://dushyantyadav.itch.io/flappy-bird"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           onclick="event.stopPropagation();"
+                           class="interactive-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black bg-black text-white hover:bg-white hover:text-black transition font-semibold">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Play on Itch.io</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button type="button"
+                                onclick="event.stopPropagation(); openProjectModal(2);"
+                                class="interactive-el font-bold underline hover:opacity-75 cursor-pointer">
+                            Case Study &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- ==============================================================
+                     PROJECT CARD 4: ITCH.IO GAME - "MEMORIES OF SUMMER: THE BIG TREE VILLAGE"
+                     (Minimal icon banner matching reference layout & repo cards)
+                     ============================================================== -->
+                <article data-category="itch" onclick="openProjectModal(3)" class="project-item tilt-card theme-surface rounded-2xl p-5 cursor-pointer interactive-el flex flex-col justify-between bg-white">
+                    <div class="tilt-glare"></div>
+                    <div class="tilt-card-content">
+                        <div class="preview-banner mb-4" aria-hidden="true">
+                            <i class="fa-solid fa-tree banner-icon"></i>
+                            <span class="px-4 font-mono-code text-xs uppercase tracking-wider text-gray-700 font-semibold">Godot Summer Jam Showcase</span>
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md text-[11px] font-mono-code font-semibold bg-white text-black border border-black">
+                                <i class="fa-solid fa-gamepad mr-1"></i> Itch.io Showcase
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[11px] font-mono-code text-gray-700 font-semibold">dushyantyadav.itch.io</span>
+                            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded border border-gray-300 bg-white text-black">Godot Engine</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-black">Memories of Summer: The Big Tree Village</h3>
+                        <p class="text-xs sm:text-sm mt-1.5 text-gray-800">
+                            A Godot Summer Game Jam experience exploring atmospheric world-building, village exploration, and nostalgic summer storytelling.
+                        </p>
+                    </div>
+
+                    <div class="tilt-card-content pt-4 mt-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code text-black">
+                        <a href="https://dushyantyadav.itch.io"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           onclick="event.stopPropagation();"
+                           class="interactive-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black bg-black text-white hover:bg-white hover:text-black transition font-semibold">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>Play on Itch.io</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button type="button"
+                                onclick="event.stopPropagation(); openProjectModal(3);"
+                                class="interactive-el font-bold underline hover:opacity-75 cursor-pointer">
+                            Case Study &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- ==============================================================
+                     PROJECT CARD 5: GITHUB REPO - SUMMER GAME JAM REPOSITORY
+                     (Replaces old Tic-Tac-Toe card; matched GitHub banner header)
+                     ============================================================== -->
+                <article data-category="github" onclick="openProjectModal(4)" class="project-item tilt-card theme-surface rounded-2xl p-5 cursor-pointer interactive-el flex flex-col justify-between bg-white">
+                    <div class="tilt-glare"></div>
+                    <div class="tilt-card-content space-y-3">
+                        <div class="preview-banner mb-1" aria-hidden="true">
+                            <i class="fa-brands fa-github banner-icon"></i>
+                            <span class="font-mono-code text-xs uppercase tracking-wider text-gray-700 font-semibold">Project Source Code</span>
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md text-[11px] font-mono-code font-semibold bg-white text-black border border-black">
+                                <i class="fa-brands fa-github mr-1"></i> Game Jam Repo
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono-code text-gray-700 font-semibold truncate">DUSHYANT-YADAV-GAMEDEV</span>
+                            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded border border-gray-300 bg-white text-black shrink-0">Godot</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-black">Summer Game Jam — Project Repository</h3>
+                        <p class="text-xs sm:text-sm text-gray-800">
+                            Source code, scene structure, and gameplay scripts from my Godot Summer Game Jam build—showcasing rapid prototyping under jam deadlines.
+                        </p>
+
+                        <div class="p-3 rounded-xl border border-gray-300 bg-white space-y-1 text-[11px] font-mono-code text-gray-800">
+                            <div class="text-black font-bold uppercase tracking-wider">Highlights:</div>
+                            <div>&bull; Godot Scene Tree &amp; Environment Nodes</div>
+                            <div>&bull; Village Storytelling &amp; Exploration Scripts</div>
+                        </div>
+                    </div>
+
+                    <div class="tilt-card-content pt-4 mt-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code text-black">
+                        <a href="https://github.com/DUSHYANT-YADAV-GAMEDEV?tab=repositories"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           onclick="event.stopPropagation();"
+                           class="interactive-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black bg-black text-white hover:bg-white hover:text-black transition font-semibold">
+                            <i class="fa-brands fa-github"></i>
+                            <span>View Repo</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button type="button"
+                                onclick="event.stopPropagation(); openProjectModal(4);"
+                                class="interactive-el font-bold underline hover:opacity-75 cursor-pointer">
+                            Details &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- ==============================================================
+                     PROJECT CARD 6: GITHUB REPO - FLAPPY BIRD BOUNDARY PHYSICS
+                     (Exact matching GitHub logo + PROJECT SOURCE CODE header)
+                     ============================================================== -->
+                <article data-category="github" onclick="openProjectModal(5)" class="project-item tilt-card theme-surface rounded-2xl p-5 cursor-pointer interactive-el flex flex-col justify-between bg-white">
+                    <div class="tilt-glare"></div>
+                    <div class="tilt-card-content space-y-3">
+                        <div class="preview-banner mb-1" aria-hidden="true">
+                            <i class="fa-brands fa-github banner-icon"></i>
+                            <span class="font-mono-code text-xs uppercase tracking-wider text-gray-700 font-semibold">Project Source Code</span>
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md text-[11px] font-mono-code font-semibold bg-white text-black border border-black">
+                                <i class="fa-brands fa-github mr-1"></i> Game Logic Repo
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono-code text-gray-700 font-semibold truncate">DUSHYANT-YADAV-GAMEDEV</span>
+                            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded border border-gray-300 bg-white text-black shrink-0">2D Physics</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-black">Flappy Bird — Boundary Physics Repo</h3>
+                        <p class="text-xs sm:text-sm text-gray-800">
+                            Complete source code for vertical impulse flap physics, gravity acceleration, obstacle collisions, and upper/lower screen-boundary game-over detection.
+                        </p>
+
+                        <div class="p-3 rounded-xl border border-gray-300 bg-white space-y-1 text-[11px] font-mono-code text-gray-800">
+                            <div class="text-black font-bold uppercase tracking-wider">Highlights:</div>
+                            <div>&bull; Upper &amp; Lower Y-Axis Boundary Game-Over</div>
+                            <div>&bull; Jump SFX Event Trigger &amp; Pipe Spawner</div>
+                        </div>
+                    </div>
+
+                    <div class="tilt-card-content pt-4 mt-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code text-black">
+                        <div class="flex items-center gap-2">
+                            <a href="https://github.com/DUSHYANT-YADAV-GAMEDEV?tab=repositories"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               onclick="event.stopPropagation();"
+                               class="interactive-el inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black bg-black text-white hover:bg-white hover:text-black transition font-semibold">
+                                <i class="fa-brands fa-github"></i>
+                                <span>View Repo</span>
+                            </a>
+                            <a href="https://dushyantyadav.itch.io/flappy-bird"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               onclick="event.stopPropagation();"
+                               class="interactive-el inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-black bg-white text-black hover:bg-black hover:text-white transition font-semibold">
+                                <i class="fa-solid fa-play text-[10px]"></i>
+                                <span>Play</span>
+                            </a>
+                        </div>
+                        <button type="button"
+                                onclick="event.stopPropagation(); openProjectModal(5);"
+                                class="interactive-el font-bold underline hover:opacity-75 cursor-pointer">
+                            Details &rarr;
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             INTERACTIVE "MY GAME DEV PHILOSOPHY & FAQ" ACCORDION
+             ====================================================================== -->
+        <section id="philosophy" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 bg-white">
+            <div class="reveal-item text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-mono-code uppercase tracking-widest px-3 py-1 rounded-full theme-badge">
+                    Mindset &amp; Creative Workflow
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-3 text-black">My Game Dev Philosophy &amp; FAQ</h2>
+                <p class="text-sm sm:text-base mt-2 text-gray-800">
+                    Click each question below to read about how I approach learning programming, 3D modeling, and game creation as a high school student.
+                </p>
+            </div>
+
+            <div class="space-y-4 reveal-item">
+
+                <!-- Accordion Item 1 -->
+                <div class="theme-surface rounded-2xl overflow-hidden bg-white">
+                    <button type="button" onclick="toggleAccordion(0)" aria-expanded="true" id="acc-btn-0" class="interactive-el w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer bg-white text-black">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono-code text-xs font-bold theme-badge shrink-0">01</span>
+                            <h3 class="font-bold text-base sm:text-lg text-black">What motivates me to learn Game Development from scratch?</h3>
+                        </div>
+                        <i id="acc-icon-0" class="fa-solid fa-minus text-sm transition-transform duration-300 text-black shrink-0"></i>
+                    </button>
+                    <div id="acc-body-0" class="expandable-body open px-5 sm:px-6 pb-6 pt-1 border-t border-gray-200 bg-white">
+                        <p class="text-sm sm:text-base leading-relaxed text-gray-800">
+                            Game development sits at the intersection of logic, mathematics, visual storytelling, and human psychology. What excites me most is turning lines of code in Python or C and 3D meshes into interactive worlds that respond to a player's choices in real time. Every bug or topology challenge is an opportunity to learn something new.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 2 -->
+                <div class="theme-surface rounded-2xl overflow-hidden bg-white">
+                    <button type="button" onclick="toggleAccordion(1)" aria-expanded="false" id="acc-btn-1" class="interactive-el w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer bg-white text-black">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono-code text-xs font-bold theme-badge shrink-0">02</span>
+                            <h3 class="font-bold text-base sm:text-lg text-black">Why am I learning both Programming (Python, C) and 3D Modeling?</h3>
+                        </div>
+                        <i id="acc-icon-1" class="fa-solid fa-plus text-sm transition-transform duration-300 text-black shrink-0"></i>
+                    </button>
+                    <div id="acc-body-1" class="expandable-body px-5 sm:px-6 pb-6 pt-1 border-t border-gray-200 bg-white">
+                        <p class="text-sm sm:text-base leading-relaxed text-gray-800">
+                            Understanding both code and 3D art helps me see the complete game production pipeline. When I model a 3D asset for Sketchfab, I think about how its polygon count and pivot points affect engine performance. When I write code in Python or C, I think about how data structures and physics loops bring visual assets to life.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 3 -->
+                <div class="theme-surface rounded-2xl overflow-hidden bg-white">
+                    <button type="button" onclick="toggleAccordion(2)" aria-expanded="false" id="acc-btn-2" class="interactive-el w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer bg-white text-black">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono-code text-xs font-bold theme-badge shrink-0">03</span>
+                            <h3 class="font-bold text-base sm:text-lg text-black">How do I balance high school academics with self-taught game development?</h3>
+                        </div>
+                        <i id="acc-icon-2" class="fa-solid fa-plus text-sm transition-transform duration-300 text-black shrink-0"></i>
+                    </button>
+                    <div id="acc-body-2" class="expandable-body px-5 sm:px-6 pb-6 pt-1 border-t border-gray-200 bg-white">
+                        <p class="text-sm sm:text-base leading-relaxed text-gray-800">
+                            I follow a consistent daily routine. High school mathematics and physics directly support game programming concepts like vectors, coordinates, and velocity. After completing schoolwork, I dedicate focused blocks of time to practicing C and Python syntax, publishing 3D models on Sketchfab, and testing small builds on Itch.io.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 4 -->
+                <div class="theme-surface rounded-2xl overflow-hidden bg-white">
+                    <button type="button" onclick="toggleAccordion(3)" aria-expanded="false" id="acc-btn-3" class="interactive-el w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer bg-white text-black">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono-code text-xs font-bold theme-badge shrink-0">04</span>
+                            <h3 class="font-bold text-base sm:text-lg text-black">What does "Shoshin" (初心 - Beginner's Mind) mean for my portfolio?</h3>
+                        </div>
+                        <i id="acc-icon-3" class="fa-solid fa-plus text-sm transition-transform duration-300 text-black shrink-0"></i>
+                    </button>
+                    <div id="acc-body-3" class="expandable-body px-5 sm:px-6 pb-6 pt-1 border-t border-gray-200 bg-white">
+                        <p class="text-sm sm:text-base leading-relaxed text-gray-800">
+                            <em>Shoshin</em> means approaching every subject with openness, eagerness, and humility rather than pretending to know everything. As a student, I value constructive feedback, clean fundamentals, and steady step-by-step improvement in every project I share.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             CONTACT & DIRECT VERIFICATION SECTION
+             ====================================================================== -->
+        <section id="contact" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 bg-white">
+            <div class="reveal-item theme-surface rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden bg-white">
+                <span class="text-xs font-mono-code uppercase tracking-widest px-3.5 py-1 rounded-full theme-badge">
+                    Thank You for Visiting &bull; ご高覧ありがとうございます
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-4 text-black">Let's Connect</h2>
+                <p class="text-sm sm:text-base mt-3 max-w-2xl mx-auto text-gray-800">
+                    Whether you are a game development educator, mentor, or fellow student creator, I would be honored to connect and share ideas.
+                </p>
+
+                <!-- Clickable Email Copy Box -->
+                <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button type="button" data-copy-email class="interactive-el btn-black-solid px-7 py-4 rounded-2xl font-mono-code text-sm sm:text-base font-semibold inline-flex items-center gap-3 cursor-pointer">
+                        <i class="fa-regular fa-envelope text-lg"></i>
+                        <span>raodev1603@gmail.com</span>
+                        <span class="text-xs px-2 py-0.5 rounded border border-current">Click to Copy</span>
+                    </button>
+                </div>
+
+                <!-- 4 Main Official Portfolio Links (Verified Direct URLs) -->
+                <div class="mt-8 pt-8 border-t border-gray-200 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
+                    <a href="https://sketchfab.com/DUSHYANTYADAV" target="_blank" rel="noopener noreferrer" class="magnetic-item interactive-el p-4 rounded-2xl border border-gray-300 bg-white text-black transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <i class="fa-solid fa-cube text-black text-xl"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-black"></i>
+                        </div>
+                        <div class="font-bold text-sm text-black">Sketchfab</div>
+                        <div class="text-xs font-mono-code truncate text-gray-700">@DUSHYANTYADAV</div>
+                    </a>
+
+                    <a href="https://dushyantyadav.itch.io" target="_blank" rel="noopener noreferrer" class="magnetic-item interactive-el p-4 rounded-2xl border border-gray-300 bg-white text-black transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <i class="fa-solid fa-gamepad text-black text-xl"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-black"></i>
+                        </div>
+                        <div class="font-bold text-sm text-black">Itch.io</div>
+                        <div class="text-xs font-mono-code truncate text-gray-700">dushyantyadav</div>
+                    </a>
+
+                    <a href="https://github.com/DUSHYANT-YADAV-GAMEDEV" target="_blank" rel="noopener noreferrer" class="magnetic-item interactive-el p-4 rounded-2xl border border-gray-300 bg-white text-black transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <i class="fa-brands fa-github text-black text-xl"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-black"></i>
+                        </div>
+                        <div class="font-bold text-sm text-black">GitHub</div>
+                        <div class="text-xs font-mono-code truncate text-gray-700">DUSHYANT-YADAV-GAMEDEV</div>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/dushyant-yadav-63493138b" target="_blank" rel="noopener noreferrer" class="magnetic-item interactive-el p-4 rounded-2xl border border-gray-300 bg-white text-black transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <i class="fa-brands fa-linkedin text-black text-xl"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-black"></i>
+                        </div>
+                        <div class="font-bold text-sm text-black">LinkedIn</div>
+                        <div class="text-xs font-mono-code truncate text-gray-700">Dushyant Yadav</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+         FOOTER (Centered Layout + Copyright + Rocket Button Clearance)
+         ========================================================================== -->
+    <footer class="relative z-10 border-t border-gray-200 py-9 px-6 sm:px-20 pb-20 md:pb-10 text-center text-xs font-mono-code bg-white text-gray-700">
+        <div class="max-w-4xl mx-auto flex flex-col items-center justify-center gap-2.5">
+            <p class="leading-relaxed">
+                Designed &amp; Coded by <strong class="text-black">Dushyant Yadav</strong> &bull; Game Developer Student Portfolio
+            </p>
+            <p class="leading-relaxed text-gray-600">
+                Built with HTML5, CSS3 &amp; Vanilla JS &bull; 初心忘るべからず (Never Forget the Beginner's Spirit)
+            </p>
+            <p class="pt-3 mt-1 border-t border-gray-200 w-full max-w-md text-[11px] sm:text-xs text-black font-medium">
+                &copy; <span id="copyright-year">2026</span> Dushyant Yadav &bull; All Rights Reserved
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         INTERACTIVE LIGHTBOX MODAL FOR PROJECT DETAILS (Pure White)
+         ========================================================================== -->
+    <div id="project-modal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-sm transition-opacity" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="bg-white text-black rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto border-2 border-black shadow-2xl">
+            <!-- Modal Close Button -->
+            <button type="button" onclick="closeProjectModal()" aria-label="Close modal" class="interactive-el absolute top-5 right-5 w-10 h-10 rounded-full flex items-center justify-center border border-black bg-white text-black transition hover:bg-black hover:text-white cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modal-category-badge" class="inline-block px-3 py-1 rounded-full text-xs font-mono-code theme-badge mb-3">
+                Category
+            </div>
+
+            <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold pr-10 text-black">Project Title</h3>
+
+            <!-- Modal Preview Container (hidden cleanly if no thumbnail exists) -->
+            <div id="modal-img-wrapper" class="hidden mt-4 rounded-2xl overflow-hidden border border-black h-52 sm:h-64 bg-white">
+                <img id="modal-img" src="" alt="Project preview" class="w-full h-full object-cover">
+            </div>
+
+            <div class="mt-6 space-y-4 text-sm sm:text-base">
+                <div class="p-4 rounded-xl border border-gray-300 bg-white">
+                    <h4 class="text-xs font-mono-code uppercase tracking-wider mb-1 text-black font-bold">
+                        <i class="fa-solid fa-bullseye mr-1.5"></i> About the Project &amp; Implementation
+                    </h4>
+                    <p id="modal-problem" class="text-gray-800"></p>
+                </div>
+
+                <div class="p-4 rounded-xl border border-gray-300 bg-white">
+                    <h4 class="text-xs font-mono-code uppercase tracking-wider mb-1 text-black font-bold">
+                        <i class="fa-solid fa-lightbulb mr-1.5"></i> What I Learned as a Student
+                    </h4>
+                    <p id="modal-learned" class="text-gray-800"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono-code uppercase tracking-wider mb-2 text-gray-700 font-bold">
+                        Tools &amp; Concepts Practiced:
+                    </h4>
+                    <div id="modal-tools" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-3">
+                    <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="interactive-el btn-black-solid px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+                        <span id="modal-link-label">Open Project</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                    <a id="modal-secondary-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden interactive-el btn-white-outline px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold items-center gap-2">
+                        <span id="modal-secondary-label">Related Link</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+                <button type="button" onclick="closeProjectModal()" class="interactive-el px-5 py-3 rounded-xl text-xs font-mono-code border border-black bg-white text-black hover:bg-black hover:text-white transition cursor-pointer">
+                    Close Window (ESC)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         TOAST NOTIFICATION FOR EMAIL COPY
+         ========================================================================== -->
+    <div id="email-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[250] pointer-events-none opacity-0 translate-y-6 transition-all duration-300" role="status" aria-live="polite">
+        <div class="px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border-2 border-black bg-white text-black text-xs sm:text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-black text-lg"></i>
+            <span id="email-toast-text">Email copied! (<span class="font-mono-code text-xs font-bold">raodev1603@gmail.com</span>)</span>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         BACK-TO-TOP ROCKET BUTTON
+         ========================================================================== -->
+    <button id="rocket-to-top" type="button" onclick="scrollToTopSmooth()" aria-label="Scroll back to top" class="interactive-el w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg cursor-pointer">
+        <i class="fa-solid fa-rocket text-lg transition-transform duration-300"></i>
+    </button>
+
+    <!-- ==========================================================================
+         JAVASCRIPT LOGIC FOR INTERACTIVE FEATURES
+         ========================================================================== -->
+    <script>
+        /**
+         * Runs an initializer inside a try/catch boundary so a single error
+         * never traps users on the loader or disables other sections.
+         */
+        function safeRun(label, fn) {
+            try {
+                fn();
+            } catch (error) {
+                console.error('[Portfolio:' + label + ']', error);
+            }
+        }
+
+        /**
+         * Copies text using the modern Clipboard API when available,
+         * falling back to a temporary textarea for file:// and mobile previews.
+         */
+        async function copyTextSafely(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return true;
+            }
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'fixed';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            try {
+                tempInput.select();
+                return document.execCommand('copy');
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        const prefersReducedMotion = Boolean(
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /* --------------------------------------------------------------------------
+           ROADMAP & PROJECT DATA (6 Curated Items + Real Verified Links)
+           -------------------------------------------------------------------------- */
+        const roadmapData = [
+            {
+                phase: "Stage 01 • Core Programming Foundation",
+                title: "Building Logic & Memory Fundamentals in Python, C & Web",
+                jpTitle: "プログラミングの基礎固め",
+                summary: "Focusing on daily disciplined practice in Python, C, and Web Coding so that I build strong algorithmic thinking and clean code structure.",
+                bullets: [
+                    "Practicing control flow, loops, modular functions, and data structures in Python.",
+                    "Studying low-level programming concepts (arrays, structs, memory addressing, pointers) in C.",
+                    "Creating interactive HTML5 and Vanilla JS interfaces to understand event loops and coordinate math.",
+                    "Applying high school mathematics (vectors, trigonometry, coordinate systems) to code exercises."
+                ],
+                badge: "Active Daily Practice"
+            },
+            {
+                phase: "Stage 02 • 3D Modeling & Asset Creation",
+                title: "Creating Game-Ready 3D Props & Environments",
+                jpTitle: "3Dモデリングとアセット制作",
+                summary: "Learning the complete 3D asset pipeline and publishing interactive models on Sketchfab (@DUSHYANTYADAV) for real-time inspection.",
+                bullets: [
+                    "Modeling clean low-poly and mid-poly meshes with optimized edge flow and quad topology.",
+                    "Practicing UV unwrapping, texture mapping, and surface shading for real-time rendering.",
+                    "Configuring lighting and presentation viewports on Sketchfab to test visual readability.",
+                    "Studying how 3D polygon budgets impact frame rates inside game engines."
+                ],
+                badge: "Sketchfab Portfolio"
+            },
+            {
+                phase: "Stage 03 • Game Engine & Prototyping",
+                title: "Building Playable Mechanics & Testing on Itch.io",
+                jpTitle: "ゲーム試作とプレイテスト",
+                summary: "Combining programming logic and 3D/2D assets into playable game loops and sharing prototypes on Itch.io (dushyantyadav).",
+                bullets: [
+                    "Implementing responsive player controllers, collision detection, and state machines.",
+                    "Designing level layouts that teach mechanics naturally through obstacle progression.",
+                    "Publishing small playable builds on Itch.io to practice shipping projects and gathering feedback.",
+                    "Transitioning C and Python logic into industry game engines (Unity / Unreal / Godot)."
+                ],
+                badge: "Itch.io Prototypes"
+            },
+            {
+                phase: "Stage 04 • Future Game Dev Career",
+                title: "Advanced Computer Graphics & Collaborative Game Creation",
+                jpTitle: "将来のゲーム開発キャリア",
+                summary: "Continuing my formal technical education in Game Development to contribute to ambitious, polished interactive experiences.",
+                bullets: [
+                    "Deepening C++ and C# engine programming, shaders, and real-time physics systems.",
+                    "Collaborating in multi-disciplinary teams with fellow programmers, artists, and designers.",
+                    "Upholding the spirit of craftsmanship (Monozukuri) and beginner's curiosity (Shoshin) throughout my career."
+                ],
+                badge: "Long-Term Vision"
+            }
+        ];
+
+        const projectDetails = [
+            {
+                category: "Sketchfab Interactive 3D (@DUSHYANTYADAV)",
+                title: "Bus Stop — Street Diorama",
+                hasScreenshot: true,
+                sketchfabUid: "726771c494c849d6a68c87a1fb3a7c66",
+                thumbKey: "bus",
+                img: "",
+                problem: "Created a 3D urban 'Bus Stop' environment prop and street diorama published on Sketchfab. Aimed for accurate real-world scale proportions so the prop can drop seamlessly into a level design scene.",
+                learned: "I learned how hard-surface edge loops, clean UV unwrapping, and real-time shadow alignment improve the believability of everyday urban game props.",
+                tools: ["Hard-Surface 3D Modeling", "Urban Environment Art", "UV Mapping", "Sketchfab (@DUSHYANTYADAV)"],
+                link: "https://sketchfab.com/3d-models/bus-stop-726771c494c849d6a68c87a1fb3a7c66",
+                linkLabel: "Open Bus Stop on Sketchfab",
+                secondaryLink: "https://sketchfab.com/DUSHYANTYADAV",
+                secondaryLabel: "Sketchfab Profile"
+            },
+            {
+                category: "Sketchfab Interactive 3D (@DUSHYANTYADAV)",
+                title: "Shrine Torii Gate (鳥居)",
+                hasScreenshot: true,
+                sketchfabUid: "90963b21c1b84eb0aa26b344c7300e89",
+                thumbKey: "torii",
+                img: "",
+                problem: "Designed and colored a traditional Japanese shrine Torii gate 3D asset published on Sketchfab. Focused on readable silhouettes, clean beam proportions, and balanced vermilion/dark accent materials.",
+                learned: "Modeling cultural architecture sharpened my eye for reference accuracy, modular symmetry, and lighting readability in a real-time 3D viewport.",
+                tools: ["Architectural 3D Modeling", "Color & Material Setup", "Low-Poly Topology", "Sketchfab (@DUSHYANTYADAV)"],
+                link: "https://sketchfab.com/3d-models/torii-gate-90963b21c1b84eb0aa26b344c7300e89",
+                linkLabel: "Open Torii Gate on Sketchfab",
+                secondaryLink: "https://sketchfab.com/DUSHYANTYADAV",
+                secondaryLabel: "Sketchfab Profile"
+            },
+            {
+                category: "Itch.io Playable Game (dushyantyadav)",
+                title: "Flappy Bird — 2D Retro Game",
+                hasScreenshot: false,
+                img: "",
+                problem: "Built and published a playable 2D retro singleplayer Flappy Bird game on Itch.io. Integrated jump sound effects, retro sprites, and updated boundary checks so the game ends accurately if the bird falls below the floor or flies too high above the screen.",
+                learned: "I learned how to tune 2D vertical impulse velocity against gravity, trigger audio feedback on player input, and package builds with instructions on Itch.io.",
+                tools: ["2D Game Physics", "Upper/Lower Boundary Logic", "Jump SFX Integration", "Itch.io Release"],
+                link: "https://dushyantyadav.itch.io/flappy-bird",
+                linkLabel: "Play Flappy Bird on Itch.io",
+                secondaryLink: "https://dushyantyadav.itch.io",
+                secondaryLabel: "All Itch.io Games"
+            },
+            {
+                category: "Itch.io Showcase (dushyantyadav)",
+                title: "Memories of Summer: The Big Tree Village",
+                hasScreenshot: false,
+                img: "",
+                problem: "Featured Godot Summer Game Jam experience highlighted on my Itch.io profile, centered around exploring a peaceful summer village built around a giant landmark tree.",
+                learned: "Building scenes in Godot taught me how environmental storytelling, lighting, and level layout guide player curiosity even without combat mechanics.",
+                tools: ["Godot Engine", "Scene Composition", "Environmental Storytelling", "Itch.io"],
+                link: "https://dushyantyadav.itch.io",
+                linkLabel: "Open dushyantyadav.itch.io",
+                secondaryLink: "https://github.com/DUSHYANT-YADAV-GAMEDEV?tab=repositories",
+                secondaryLabel: "View Source Repos"
+            },
+            {
+                category: "GitHub Repository (DUSHYANT-YADAV-GAMEDEV)",
+                title: "Summer Game Jam — Project Repository",
+                hasScreenshot: false,
+                img: "",
+                problem: "Source code, scene structure, and gameplay scripts from my Godot Summer Game Jam build—showcasing rapid prototyping, clean asset organization, and scope management under jam deadlines.",
+                learned: "I practiced structuring Godot scene trees, writing modular scripts under time pressure, and documenting project progress cleanly with Git and GitHub.",
+                tools: ["Godot Engine", "GDScript / Scene Tree", "Game Jam Workflow", "Git & GitHub"],
+                link: "https://github.com/DUSHYANT-YADAV-GAMEDEV?tab=repositories",
+                linkLabel: "View Repositories on GitHub",
+                secondaryLink: "https://dushyantyadav.itch.io",
+                secondaryLabel: "Visit Itch.io"
+            },
+            {
+                category: "GitHub Repository (DUSHYANT-YADAV-GAMEDEV)",
+                title: "Flappy Bird — Boundary Physics Repo",
+                hasScreenshot: false,
+                img: "",
+                problem: "Complete source code for vertical impulse flap physics, gravity acceleration, pipe obstacle spawning, jump SFX triggers, and upper/lower Y-axis screen-boundary game-over detection.",
+                learned: "I strengthened my grasp of frame-based collision checks, game states (Start, Playing, Game Over), and linking source repositories directly to playable builds.",
+                tools: ["2D Physics Loop", "Boundary Detection", "State Machine", "Git & GitHub"],
+                link: "https://github.com/DUSHYANT-YADAV-GAMEDEV?tab=repositories",
+                linkLabel: "View Repositories on GitHub",
+                secondaryLink: "https://dushyantyadav.itch.io/flappy-bird",
+                secondaryLabel: "Play Flappy Bird"
+            }
+        ];
+
+        /* --------------------------------------------------------------------------
+           1. BULLETPROOF LOADER CONTROLLER
+           -------------------------------------------------------------------------- */
+        safeRun('loader', () => {
+            const loader = document.getElementById('bilingual-loader');
+            const enterCheckbox = document.getElementById('enter-site');
+            const skipBtn = document.getElementById('skip-loader-btn');
+
+            function hideLoader() {
+                if (enterCheckbox) enterCheckbox.checked = true;
+                if (loader) loader.classList.add('loader-hidden');
+            }
+
+            // Dismiss quickly once page finishes loading; hard fallback guarantees exit
+            window.addEventListener('load', () => setTimeout(hideLoader, 950));
+            setTimeout(hideLoader, 1500);
+
+            if (skipBtn) {
+                skipBtn.addEventListener('click', hideLoader);
+                skipBtn.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        hideLoader();
+                    }
+                });
+            }
+        });
+
+        /* --------------------------------------------------------------------------
+           2. FALLING PINK SAKURA PETALS CANVAS (Pure White Background Untouched)
+           -------------------------------------------------------------------------- */
+        safeRun('sakura', () => {
+            if (prefersReducedMotion) return;
+            const canvas = document.getElementById('sakura-canvas');
+            if (!canvas || !canvas.getContext) return;
+            const ctx = canvas.getContext('2d');
+
+            let width = 0;
+            let height = 0;
+            let rafId = null;
+            let lastTime = performance.now();
+            const petals = [];
+
+            const palette = [
+                'rgba(255, 192, 209, 0.72)',
+                'rgba(255, 173, 197, 0.65)',
+                'rgba(255, 210, 223, 0.78)',
+                'rgba(249, 168, 212, 0.58)'
+            ];
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function createPetal(startAtTop) {
+                const size = 6 + Math.random() * 8;
+                return {
+                    x: Math.random() * width,
+                    y: startAtTop ? -size - Math.random() * 60 : Math.random() * height,
+                    size: size,
+                    speedY: 26 + Math.random() * 34,
+                    speedX: -12 + Math.random() * 24,
+                    swayAmp: 14 + Math.random() * 20,
+                    swaySpeed: 0.7 + Math.random() * 1.1,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 1.4,
+                    flipPhase: Math.random() * Math.PI * 2,
+                    flipSpeed: 1.2 + Math.random() * 1.6,
+                    color: palette[Math.floor(Math.random() * palette.length)]
+                };
+            }
+
+            function seedPetals() {
+                petals.length = 0;
+                const count = width < 640 ? 14 : 24;
+                for (let i = 0; i < count; i++) {
+                    petals.push(createPetal(false));
+                }
+            }
+
+            function drawPetal(p) {
+                const s = p.size;
+                const flutter = 0.45 + 0.55 * Math.abs(Math.cos(p.flipPhase));
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                ctx.scale(1, flutter);
+                ctx.fillStyle = p.color;
+
+                // Soft notched sakura petal silhouette
+                ctx.beginPath();
+                ctx.moveTo(0, s * 0.9);
+                ctx.bezierCurveTo(-s * 0.95, s * 0.35, -s * 0.85, -s * 0.85, -s * 0.18, -s * 0.65);
+                ctx.lineTo(0, -s * 0.35);
+                ctx.lineTo(s * 0.18, -s * 0.65);
+                ctx.bezierCurveTo(s * 0.85, -s * 0.85, s * 0.95, s * 0.35, 0, s * 0.9);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function animate(now) {
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < petals.length; i++) {
+                    const p = petals[i];
+                    p.swayPhase += p.swaySpeed * dt;
+                    p.flipPhase += p.flipSpeed * dt;
+                    p.x += (p.speedX + Math.sin(p.swayPhase) * p.swayAmp) * dt;
+                    p.y += p.speedY * dt;
+                    p.angle += p.spin * dt;
+
+                    if (p.y > height + 24 || p.x < -30 || p.x > width + 30) {
+                        petals[i] = createPetal(true);
+                    }
+                    drawPetal(petals[i]);
+                }
+                rafId = requestAnimationFrame(animate);
+            }
+
+            resize();
+            seedPetals();
+            rafId = requestAnimationFrame(animate);
+
+            window.addEventListener('resize', () => {
+                resize();
+                seedPetals();
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    if (rafId !== null) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    }
+                } else if (rafId === null) {
+                    lastTime = performance.now();
+                    rafId = requestAnimationFrame(animate);
+                }
+            });
+        });
+
+        /* --------------------------------------------------------------------------
+           3. ENGLISH / JAPANESE (EN/JP) 3D BIO CARD FLIP TOGGLE
+           -------------------------------------------------------------------------- */
+        safeRun('bio-flip', () => {
+            const bioToggleBtn = document.getElementById('bio-lang-toggle');
+            const bioFlipCard = document.getElementById('bio-flip-card');
+            const bioToggleLabel = document.getElementById('bio-toggle-label');
+            const faceEn = document.getElementById('bio-face-en');
+            const faceJp = document.getElementById('bio-face-jp');
+            const flipLinks = document.querySelectorAll('.bio-flip-link');
+            let isJapaneseBio = false;
+
+            function setBioLanguage(showJapanese) {
+                isJapaneseBio = showJapanese;
+                if (bioFlipCard) bioFlipCard.classList.toggle('is-flipped', isJapaneseBio);
+                if (bioToggleLabel) {
+                    bioToggleLabel.textContent = isJapaneseBio ? 'Switch to English (EN)' : 'Switch to 日本語 (JP)';
+                }
+                if (faceEn) {
+                    faceEn.setAttribute('aria-hidden', String(isJapaneseBio));
+                    const btn = faceEn.querySelector('.bio-flip-link');
+                    if (btn) btn.tabIndex = isJapaneseBio ? -1 : 0;
+                }
+                if (faceJp) {
+                    faceJp.setAttribute('aria-hidden', String(!isJapaneseBio));
+                    const btn = faceJp.querySelector('.bio-flip-link');
+                    if (btn) btn.tabIndex = isJapaneseBio ? 0 : -1;
+                }
+            }
+
+            if (bioToggleBtn) {
+                bioToggleBtn.addEventListener('click', () => setBioLanguage(!isJapaneseBio));
+            }
+            flipLinks.forEach((link) => {
+                link.addEventListener('click', () => setBioLanguage(!isJapaneseBio));
+            });
+        });
+
+        /* --------------------------------------------------------------------------
+           4. ALPHABET-BY-ALPHABET TYPEWRITER HERO SUBTITLE
+           -------------------------------------------------------------------------- */
+        safeRun('typewriter', () => {
+            const typewriterEl = document.getElementById('typewriter-text');
+            const cursorEl = document.getElementById('typewriter-cursor');
+            if (!typewriterEl || prefersReducedMotion) return;
+
+            const phrases = [
+                "Aspiring Game Developer",
+                "3D Modeling Enthusiast",
+                "Python & C Learner",
+                "Continuous Learner"
+            ];
+
+            let phraseIndex = 0;
+            let charIndex = phrases[0].length;
+            let isDeleting = true;
+
+            function setTypingState(active) {
+                if (cursorEl) cursorEl.classList.toggle('is-typing', active);
+            }
+
+            function runTypewriter() {
+                const currentPhrase = phrases[phraseIndex];
+                if (isDeleting) {
+                    setTypingState(true);
+                    charIndex = Math.max(0, charIndex - 1);
+                    typewriterEl.textContent = currentPhrase.slice(0, charIndex);
+                    if (charIndex === 0) {
+                        isDeleting = false;
+                        phraseIndex = (phraseIndex + 1) % phrases.length;
+                        setTypingState(false);
+                        setTimeout(runTypewriter, 380);
+                        return;
+                    }
+                    setTimeout(runTypewriter, 42);
+                } else {
+                    setTypingState(true);
+                    charIndex = Math.min(currentPhrase.length, charIndex + 1);
+                    typewriterEl.textContent = currentPhrase.slice(0, charIndex);
+                    if (charIndex === currentPhrase.length) {
+                        isDeleting = true;
+                        setTypingState(false);
+                        setTimeout(runTypewriter, 2100);
+                        return;
+                    }
+                    setTimeout(runTypewriter, 75);
+                }
+            }
+
+            setTimeout(runTypewriter, 2100);
+        });
+
+        /* --------------------------------------------------------------------------
+           5. 3D TILT PROJECT CARDS (Desktop Fine Pointer Only)
+           -------------------------------------------------------------------------- */
+        safeRun('tilt-cards', () => {
+            if (prefersReducedMotion) return;
+            const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+            if (!hasFinePointer) return;
+
+            document.querySelectorAll('.tilt-card').forEach((card) => {
+                const glare = card.querySelector('.tilt-glare');
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -6;
+                    const rotateY = ((x - centerX) / centerX) * 6;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+                    if (glare) {
+                        const percentX = (x / rect.width) * 100;
+                        const percentY = (y / rect.height) * 100;
+                        glare.style.background = `radial-gradient(circle at ${percentX}% ${percentY}%, rgba(0,0,0,0.04), transparent 60%)`;
+                    }
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+        });
+
+        /* --------------------------------------------------------------------------
+           6. CLICKABLE "LEARNING JOURNEY" SKILL CARDS
+           -------------------------------------------------------------------------- */
+        function toggleSkillCard(id) {
+            safeRun('toggle-skill', () => {
+                const selection = window.getSelection ? window.getSelection().toString() : '';
+                if (selection) return;
+                const body = document.getElementById(id);
+                const icon = document.getElementById('icon-' + id);
+                if (!body) return;
+                const isNowOpen = body.classList.toggle('open');
+                if (icon) {
+                    icon.style.transform = isNowOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+                    icon.setAttribute('aria-expanded', String(isNowOpen));
+                }
+            });
+        }
+
+        /* --------------------------------------------------------------------------
+           7. INTERACTIVE GAME DEV LEARNING ROADMAP
+           -------------------------------------------------------------------------- */
+        function selectRoadmapStage(index) {
+            safeRun('roadmap-stage', () => {
+                const data = roadmapData[index];
+                const panel = document.getElementById('roadmap-detail-panel');
+                if (!data || !panel) return;
+
+                document.querySelectorAll('.roadmap-node').forEach((btn, idx) => {
+                    if (idx === index) {
+                        btn.className = 'roadmap-node interactive-el text-left p-4 rounded-2xl border-2 border-black bg-white text-black transition-all cursor-pointer -translate-y-1 shadow-md';
+                    } else {
+                        btn.className = 'roadmap-node interactive-el text-left p-4 rounded-2xl border border-gray-300 bg-white text-black transition-all cursor-pointer';
+                    }
+                });
+
+                panel.style.opacity = '0.35';
+                setTimeout(() => {
+                    panel.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-gray-200">
+                            <div>
+                                <span class="text-xs font-mono-code uppercase tracking-wider text-black font-bold">${data.phase}</span>
+                                <h3 class="text-xl sm:text-2xl font-bold mt-1 text-black">${data.title}</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono-code theme-badge">${data.jpTitle} &bull; ${data.badge}</span>
+                        </div>
+                        <p class="text-sm sm:text-base leading-relaxed mb-5 text-gray-800">${data.summary}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${data.bullets.map((b) => `
+                                <div class="p-3.5 rounded-xl border border-gray-300 bg-white flex items-start gap-3 text-xs sm:text-sm">
+                                    <i class="fa-solid fa-circle-check text-black mt-1"></i>
+                                    <span class="text-black">${b}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    panel.style.opacity = '1';
+                }, 120);
+            });
+        }
+
+        /* --------------------------------------------------------------------------
+           8. TABBED PROJECT SHOWCASE FILTER
+           -------------------------------------------------------------------------- */
+        function filterProjects(category) {
+            safeRun('filter-projects', () => {
+                const cards = document.querySelectorAll('.project-item');
+                const buttons = document.querySelectorAll('.filter-btn');
+
+                buttons.forEach((btn) => {
+                    const isActive = btn.getAttribute('data-filter') === category;
+                    btn.setAttribute('aria-pressed', String(isActive));
+                    btn.className = isActive
+                        ? 'filter-btn interactive-el px-4 py-2 rounded-xl text-xs font-mono-code font-semibold border border-black bg-black text-white transition cursor-pointer'
+                        : 'filter-btn interactive-el px-4 py-2 rounded-xl text-xs font-mono-code font-medium border border-gray-300 bg-white text-black transition cursor-pointer';
+                });
+
+                cards.forEach((card) => {
+                    const cardCat = card.getAttribute('data-category');
+                    if (category === 'all' || cardCat === category) {
+                        card.classList.remove('hidden-project');
+                        requestAnimationFrame(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        });
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.96)';
+                        setTimeout(() => {
+                            // Guard in case user switched filter rapidly
+                            if (card.style.opacity === '0') {
+                                card.classList.add('hidden-project');
+                            }
+                        }, 220);
+                    }
+                });
+            });
+        }
+
+        /* --------------------------------------------------------------------------
+           9. INTERACTIVE LIGHTBOX MODAL & SKETCHFAB LOCKED-PREVIEW / LIVE 3D TOGGLE
+           -------------------------------------------------------------------------- */
+        const sketchfabLoadTimers = {};
+        const sketchfabRevealTimers = {};
+
+        /**
+         * Updates the viewer button label and aria-pressed state consistently.
+         */
+        function setSketchfabButtonState(key, state) {
+            const btn = document.getElementById(`btn-embed-${key}`);
+            if (!btn) return;
+            if (state === 'live') {
+                btn.innerHTML = '<i class="fa-solid fa-lock"></i><span>Lock 3D</span>';
+                btn.setAttribute('aria-pressed', 'true');
+            } else if (state === 'loading') {
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Loading 3D...</span>';
+                btn.setAttribute('aria-pressed', 'true');
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-rotate"></i><span>Live 3D View</span>';
+                btn.setAttribute('aria-pressed', 'false');
+            }
+        }
+
+        /**
+         * Switches the top-left badge copy so it stays compact on static thumbnails
+         * and cleanly covers Sketchfab's author avatar whenever the iframe is shown.
+         */
+        function setSketchfabBadgeState(key, iframeActive) {
+            const badge = document.getElementById(`badge-sketchfab-${key}`);
+            if (!badge) return;
+            badge.innerHTML = iframeActive
+                ? '<i class="fa-solid fa-cube"></i><span>3D View</span>'
+                : '<i class="fa-solid fa-cube"></i><span>Sketchfab 3D</span>';
+        }
+
+        /**
+         * Picks a crisp, fast-loading thumbnail (preferring ~640-1280px wide)
+         * from the Sketchfab Data API response.
+         */
+        function pickBestSketchfabThumb(images) {
+            if (!Array.isArray(images) || images.length === 0) return '';
+            const valid = images.filter((img) => img && img.url);
+            if (valid.length === 0) return '';
+
+            const medium = valid
+                .filter((img) => (img.width || 0) >= 640 && (img.width || 0) <= 1280)
+                .sort((a, b) => Math.abs((a.width || 0) - 1024) - Math.abs((b.width || 0) - 1024));
+
+            if (medium.length > 0) return medium[0].url;
+            return valid.slice().sort((a, b) => (b.width || 0) - (a.width || 0))[0].url;
+        }
+
+        /**
+         * Mounts the Sketchfab iframe while keeping the clean fallback visible
+         * until the viewer finishes loading, preventing a blank gray rectangle.
+         */
+        function mountSketchfabIframe(key, showWhenReady) {
+            const viewer = document.getElementById(`model-viewer-${key}`);
+            const iframe = document.getElementById(`sketchfab-embed-${key}`);
+            const fallback = document.getElementById(`sketchfab-fallback-${key}`);
+            const status = document.getElementById(`sketchfab-status-${key}`);
+            if (!viewer || !iframe) return null;
+
+            const revealIframe = () => {
+                // Do not cover a static thumbnail that loaded in the meantime while locked
+                const thumb = document.getElementById(`sketchfab-thumb-${key}`);
+                const thumbReady = thumb && thumb.getAttribute('data-loaded') === 'true';
+                if (!viewer.classList.contains('is-live') && thumbReady) return;
+
+                iframe.style.opacity = '1';
+                iframe.classList.remove('hidden');
+                viewer.classList.add('is-iframe-active');
+                setSketchfabBadgeState(key, true);
+                if (fallback) fallback.classList.add('hidden');
+            };
+
+            if (!iframe.getAttribute('src')) {
+                iframe.style.opacity = '0';
+                iframe.classList.remove('hidden');
+                if (status) {
+                    status.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Starting 3D preview...';
+                }
+
+                iframe.addEventListener('load', () => {
+                    iframe.setAttribute('data-loaded', 'true');
+                    clearTimeout(sketchfabRevealTimers[key]);
+                    if (showWhenReady !== false) {
+                        // Brief grace period allows WebGL to draw its first frame before hiding fallback
+                        sketchfabRevealTimers[key] = setTimeout(revealIframe, 550);
+                    }
+                }, { once: true });
+
+                iframe.setAttribute('src', iframe.getAttribute('data-src'));
+            } else if (showWhenReady !== false) {
+                revealIframe();
+            }
+
+            return iframe;
+        }
+
+        /**
+         * Fetches real model thumbnails from Sketchfab Data API and oEmbed in parallel.
+         * Static thumbnails always take priority in the locked default state so users
+         * see a crisp image with zero author avatar, zero buttons, and no blank gray box.
+         */
+        safeRun('sketchfab-thumbs', () => {
+            function fetchFromV3(uid) {
+                return fetch(`https://api.sketchfab.com/v3/models/${uid}`, { mode: 'cors' })
+                    .then((res) => (res.ok ? res.json() : null))
+                    .then((data) => {
+                        const images = data && data.thumbnails && data.thumbnails.images;
+                        return pickBestSketchfabThumb(images);
+                    })
+                    .catch(() => '');
+            }
+
+            function fetchFromOEmbed(uid) {
+                return fetch(`https://sketchfab.com/oembed?url=https://sketchfab.com/models/${uid}`, { mode: 'cors' })
+                    .then((res) => (res.ok ? res.json() : null))
+                    .then((data) => (data && data.thumbnail_url ? data.thumbnail_url : ''))
+                    .catch(() => '');
+            }
+
+            projectDetails.forEach((item) => {
+                if (!item.sketchfabUid || !item.thumbKey) return;
+                const key = item.thumbKey;
+                const viewer = document.getElementById(`model-viewer-${key}`);
+                const thumbEl = document.getElementById(`sketchfab-thumb-${key}`);
+                const fallbackEl = document.getElementById(`sketchfab-fallback-${key}`);
+                const iframeEl = document.getElementById(`sketchfab-embed-${key}`);
+                const triedUrls = new Set();
+                const queuedUrls = [];
+                let tryingImage = false;
+                let apisFinished = 0;
+
+                const showLoadedThumb = (url) => {
+                    item.img = url;
+                    if (!viewer || viewer.classList.contains('is-live')) return;
+
+                    // Static image always wins over any fallback iframe while locked
+                    clearTimeout(sketchfabRevealTimers[key]);
+                    if (iframeEl && !viewer.classList.contains('is-loading-live')) {
+                        iframeEl.classList.add('hidden');
+                        iframeEl.removeAttribute('src');
+                    }
+                    viewer.classList.remove('is-iframe-active');
+                    setSketchfabBadgeState(key, false);
+
+                    if (thumbEl) thumbEl.classList.remove('hidden');
+                    if (fallbackEl) fallbackEl.classList.add('hidden');
+                };
+
+                const tryNextImage = () => {
+                    const thumbReady = thumbEl && thumbEl.getAttribute('data-loaded') === 'true';
+                    if (thumbReady || !thumbEl) return;
+
+                    while (queuedUrls.length > 0 && triedUrls.has(queuedUrls[0])) {
+                        queuedUrls.shift();
+                    }
+
+                    if (queuedUrls.length === 0) {
+                        tryingImage = false;
+                        // Only fall back to locked iframe after both thumbnail APIs have settled with no working image
+                        if (apisFinished >= 2 && viewer && !viewer.classList.contains('is-live')) {
+                            mountSketchfabIframe(key, true);
+                        }
+                        return;
+                    }
+
+                    const nextUrl = queuedUrls.shift();
+                    triedUrls.add(nextUrl);
+                    tryingImage = true;
+
+                    thumbEl.onload = () => {
+                        tryingImage = false;
+                        thumbEl.setAttribute('data-loaded', 'true');
+                        showLoadedThumb(nextUrl);
+                    };
+
+                    thumbEl.onerror = () => {
+                        tryingImage = false;
+                        tryNextImage();
+                    };
+
+                    thumbEl.src = nextUrl;
+                };
+
+                const enqueueCandidate = (url) => {
+                    apisFinished += 1;
+                    if (url && !triedUrls.has(url)) {
+                        queuedUrls.push(url);
+                    }
+                    const thumbReady = thumbEl && thumbEl.getAttribute('data-loaded') === 'true';
+                    if (!thumbReady && !tryingImage) {
+                        tryNextImage();
+                    }
+                };
+
+                // Safety fallback if network stalls past 5.5s without returning a thumbnail
+                const stallTimer = setTimeout(() => {
+                    const thumbReady = thumbEl && thumbEl.getAttribute('data-loaded') === 'true';
+                    const alreadyLive = viewer && viewer.classList.contains('is-live');
+                    if (!thumbReady && !alreadyLive) {
+                        mountSketchfabIframe(key, true);
+                    }
+                }, 5500);
+
+                // Fetch both endpoints in parallel so the fastest valid thumbnail renders immediately
+                fetchFromV3(item.sketchfabUid).then((url) => {
+                    if (url) clearTimeout(stallTimer);
+                    enqueueCandidate(url);
+                });
+                fetchFromOEmbed(item.sketchfabUid).then((url) => {
+                    if (url) clearTimeout(stallTimer);
+                    enqueueCandidate(url);
+                });
+            });
+        });
+
+        /**
+         * Unlocks or re-locks the Sketchfab 3D preview.
+         * Before clicking, the model preview is non-movable; clicking "Live 3D View"
+         * unlocks drag/zoom while top studio badges keep the profile photo and
+         * duplicate Sketchfab share/close icons cleanly hidden.
+         */
+        function toggleSketchfabEmbed(key) {
+            safeRun('sketchfab-embed-toggle', () => {
+                const viewer = document.getElementById(`model-viewer-${key}`);
+                const iframe = document.getElementById(`sketchfab-embed-${key}`);
+                const thumb = document.getElementById(`sketchfab-thumb-${key}`);
+                const fallback = document.getElementById(`sketchfab-fallback-${key}`);
+                if (!viewer || !iframe) return;
+
+                clearTimeout(sketchfabLoadTimers[key]);
+                clearTimeout(sketchfabRevealTimers[key]);
+                const isCurrentlyLocked = viewer.classList.contains('is-locked');
+
+                if (isCurrentlyLocked) {
+                    const alreadyMounted = Boolean(iframe.getAttribute('src'));
+                    const activateLiveView = () => {
+                        viewer.classList.remove('is-locked', 'is-loading-live');
+                        viewer.classList.add('is-live', 'is-iframe-active');
+                        iframe.classList.remove('hidden');
+                        iframe.style.opacity = '1';
+                        if (thumb) thumb.classList.add('hidden');
+                        if (fallback) fallback.classList.add('hidden');
+                        setSketchfabBadgeState(key, true);
+                        setSketchfabButtonState(key, 'live');
+                    };
+
+                    if (alreadyMounted && iframe.getAttribute('data-loaded') === 'true') {
+                        activateLiveView();
+                    } else {
+                        setSketchfabButtonState(key, 'loading');
+                        viewer.classList.add('is-loading-live');
+                        mountSketchfabIframe(key, false);
+
+                        const onReady = () => {
+                            clearTimeout(sketchfabLoadTimers[key]);
+                            if (viewer.classList.contains('is-loading-live')) {
+                                activateLiveView();
+                            }
+                        };
+
+                        iframe.addEventListener('load', () => {
+                            setTimeout(onReady, 450);
+                        }, { once: true });
+
+                        // Safety timer so users are never stuck waiting on a slow connection
+                        sketchfabLoadTimers[key] = setTimeout(onReady, 2400);
+                    }
+                } else {
+                    // Re-lock the model so dragging/zooming stops immediately
+                    viewer.classList.remove('is-live', 'is-loading-live');
+                    viewer.classList.add('is-locked');
+                    iframe.style.opacity = '1';
+
+                    const hasLoadedThumb = thumb && thumb.getAttribute('data-loaded') === 'true';
+                    if (hasLoadedThumb) {
+                        iframe.classList.add('hidden');
+                        iframe.removeAttribute('src');
+                        viewer.classList.remove('is-iframe-active');
+                        thumb.classList.remove('hidden');
+                        if (fallback) fallback.classList.add('hidden');
+                        setSketchfabBadgeState(key, false);
+                    } else {
+                        // Keep the real 3D model visible (frozen behind shield) with avatar/buttons masked
+                        iframe.classList.remove('hidden');
+                        viewer.classList.add('is-iframe-active');
+                        setSketchfabBadgeState(key, true);
+                    }
+
+                    setSketchfabButtonState(key, 'locked');
+                }
+            });
+        }
+
+        function openProjectModal(index) {
+            safeRun('open-modal', () => {
+                const projectModal = document.getElementById('project-modal');
+                const item = projectDetails[index];
+                if (!projectModal || !item) return;
+
+                document.getElementById('modal-category-badge').textContent = item.category;
+                document.getElementById('modal-title').textContent = item.title;
+
+                const imgWrapper = document.getElementById('modal-img-wrapper');
+                const modalImg = document.getElementById('modal-img');
+                if (item.hasScreenshot && item.img) {
+                    modalImg.src = item.img;
+                    modalImg.alt = `${item.title} preview`;
+                    imgWrapper.classList.remove('hidden');
+                } else {
+                    imgWrapper.classList.add('hidden');
+                    modalImg.removeAttribute('src');
+                }
+
+                document.getElementById('modal-problem').textContent = item.problem;
+                document.getElementById('modal-learned').textContent = item.learned;
+
+                const primaryLink = document.getElementById('modal-link');
+                const primaryLabel = document.getElementById('modal-link-label');
+                primaryLink.href = item.link;
+                primaryLabel.textContent = item.linkLabel || 'Open Project';
+
+                const secondaryLink = document.getElementById('modal-secondary-link');
+                const secondaryLabel = document.getElementById('modal-secondary-label');
+                if (item.secondaryLink) {
+                    secondaryLink.href = item.secondaryLink;
+                    secondaryLabel.textContent = item.secondaryLabel || 'Related Link';
+                    secondaryLink.classList.remove('hidden');
+                    secondaryLink.classList.add('inline-flex');
+                } else {
+                    secondaryLink.classList.add('hidden');
+                    secondaryLink.classList.remove('inline-flex');
+                }
+
+                const toolsContainer = document.getElementById('modal-tools');
+                toolsContainer.innerHTML = item.tools
+                    .map((t) => `<span class="px-3 py-1 rounded-lg text-xs font-mono-code border border-black bg-white text-black font-medium">${t}</span>`)
+                    .join('');
+
+                projectModal.classList.remove('hidden');
+                projectModal.classList.add('flex');
+                projectModal.setAttribute('aria-hidden', 'false');
+            });
+        }
+
+        function closeProjectModal() {
+            const projectModal = document.getElementById('project-modal');
+            if (!projectModal) return;
+            projectModal.classList.add('hidden');
+            projectModal.classList.remove('flex');
+            projectModal.setAttribute('aria-hidden', 'true');
+        }
+
+        safeRun('modal-events', () => {
+            const projectModal = document.getElementById('project-modal');
+            if (projectModal) {
+                projectModal.addEventListener('click', (e) => {
+                    if (e.target === projectModal) closeProjectModal();
+                });
+            }
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeProjectModal();
+            });
+        });
+
+        /* --------------------------------------------------------------------------
+           10. MAGNETIC SOCIAL DOCK EFFECT (Desktop Fine Pointer Only)
+           -------------------------------------------------------------------------- */
+        safeRun('magnetic-dock', () => {
+            if (prefersReducedMotion) return;
+            const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+            if (!hasFinePointer) return;
+
+            document.querySelectorAll('.magnetic-item').forEach((item) => {
+                item.addEventListener('mousemove', (e) => {
+                    const rect = item.getBoundingClientRect();
+                    const deltaX = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
+                    const deltaY = (e.clientY - (rect.top + rect.height / 2)) * 0.24;
+                    item.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+                });
+                item.addEventListener('mouseleave', () => {
+                    item.style.transform = 'translate(0px, 0px)';
+                });
+            });
+        });
+
+        /* --------------------------------------------------------------------------
+           11. ONE-CLICK EMAIL COPY (Inline Button Feedback + Toast Notification)
+           -------------------------------------------------------------------------- */
+        safeRun('email-copy', () => {
+            const emailAddress = 'raodev1603@gmail.com';
+            const toast = document.getElementById('email-toast');
+            const toastText = document.getElementById('email-toast-text');
+            const defaultMarkupMap = new Map();
+            let toastTimeout = null;
+
+            function showToast(message) {
+                if (!toast || !toastText) return;
+                toastText.textContent = message;
+                toast.classList.remove('opacity-0', 'translate-y-6');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'translate-y-6');
+                }, 3200);
+            }
+
+            document.querySelectorAll('[data-copy-email]').forEach((button) => {
+                defaultMarkupMap.set(button, button.innerHTML);
+                let restoreTimer = null;
+
+                button.addEventListener('click', async () => {
+                    try {
+                        const copied = await copyTextSafely(emailAddress);
+                        if (!copied) throw new Error('Copy command returned false');
+                        button.innerHTML = '<i class="fa-solid fa-check"></i><span>Copied!</span>';
+                        showToast(`Email copied! (${emailAddress})`);
+                    } catch (error) {
+                        button.innerHTML = `<i class="fa-regular fa-envelope"></i><span>${emailAddress}</span>`;
+                        showToast(`Copy unavailable — please email ${emailAddress}`);
+                    }
+                    clearTimeout(restoreTimer);
+                    restoreTimer = setTimeout(() => {
+                        button.innerHTML = defaultMarkupMap.get(button);
+                    }, 2200);
+                });
+            });
+        });
+
+        /* --------------------------------------------------------------------------
+           12. MINIMALIST CONTRAST SWITCHER (Both 100% Solid Pure White BG + Black)
+           -------------------------------------------------------------------------- */
+        safeRun('theme-toggle', () => {
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeLabel = document.getElementById('theme-label');
+            const themeLabelShort = document.getElementById('theme-label-short');
+            const htmlEl = document.documentElement;
+            const storageKey = 'dy-portfolio-contrast-theme';
+
+            function applyTheme(themeName) {
+                const isBlueprint = themeName === 'ink-blueprint';
+                htmlEl.setAttribute('data-theme', isBlueprint ? 'ink-blueprint' : 'white-studio');
+                if (themeIcon) {
+                    themeIcon.className = isBlueprint ? 'fa-solid fa-pen-ruler' : 'fa-solid fa-sliders';
+                }
+                if (themeLabel) {
+                    themeLabel.textContent = isBlueprint ? 'Ink Blueprint' : 'Pure White Studio';
+                }
+                if (themeLabelShort) {
+                    themeLabelShort.textContent = isBlueprint ? 'Blueprint' : 'Studio';
+                }
+                if (themeToggleBtn) {
+                    themeToggleBtn.setAttribute('aria-pressed', String(isBlueprint));
+                }
+            }
+
+            try {
+                const saved = localStorage.getItem(storageKey);
+                if (saved === 'ink-blueprint' || saved === 'white-studio') {
+                    applyTheme(saved);
+                }
+            } catch (error) {
+                // Storage blocked in private/sandboxed preview — safe to ignore
+            }
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    const nextTheme = htmlEl.getAttribute('data-theme') === 'ink-blueprint'
+                        ? 'white-studio'
+                        : 'ink-blueprint';
+                    applyTheme(nextTheme);
+                    try {
+                        localStorage.setItem(storageKey, nextTheme);
+                    } catch (error) {
+                        // Safe to ignore
+                    }
+                });
+            }
+        });
+
+        /* --------------------------------------------------------------------------
+           13. SAFE SCROLL-TRIGGERED REVEAL ANIMATIONS
+           (Elements stay visible if IntersectionObserver isn't supported)
+           -------------------------------------------------------------------------- */
+        safeRun('scroll-reveal', () => {
+            const revealElements = Array.from(document.querySelectorAll('.reveal-item'));
+            if (revealElements.length === 0) return;
+
+            if (prefersReducedMotion || typeof IntersectionObserver !== 'function') {
+                revealElements.forEach((el) => el.classList.add('revealed'));
+                return;
+            }
+
+            // Immediately reveal anything already in or near the viewport before enabling CSS hiding
+            const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+            revealElements.forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < viewportHeight + 120) {
+                    el.classList.add('revealed');
+                }
+            });
+
+            document.documentElement.classList.add('js-reveal-ready');
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+            revealElements.forEach((el) => {
+                if (!el.classList.contains('revealed')) {
+                    observer.observe(el);
+                }
+            });
+
+            // Hard safety sweep ensures nothing can ever stay invisible
+            setTimeout(() => {
+                revealElements.forEach((el) => el.classList.add('revealed'));
+            }, 1400);
+        });
+
+        /* --------------------------------------------------------------------------
+           14. INTERACTIVE "MY GAME DEV PHILOSOPHY & FAQ" ACCORDION
+           -------------------------------------------------------------------------- */
+        function toggleAccordion(index) {
+            safeRun('accordion', () => {
+                const body = document.getElementById(`acc-body-${index}`);
+                const icon = document.getElementById(`acc-icon-${index}`);
+                const btn = document.getElementById(`acc-btn-${index}`);
+                if (!body) return;
+                const isNowOpen = body.classList.toggle('open');
+                if (icon) {
+                    icon.className = isNowOpen
+                        ? 'fa-solid fa-minus text-sm transition-transform duration-300 text-black shrink-0'
+                        : 'fa-solid fa-plus text-sm transition-transform duration-300 text-black shrink-0';
+                }
+                if (btn) {
+                    btn.setAttribute('aria-expanded', String(isNowOpen));
+                }
+            });
+        }
+
+        /* --------------------------------------------------------------------------
+           15. SCROLL PROGRESS BAR & BACK-TO-TOP ROCKET
+           -------------------------------------------------------------------------- */
+        function scrollToTopSmooth() {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+
+        safeRun('scroll-progress', () => {
+            const scrollProgressBar = document.getElementById('scroll-progress-bar');
+            const rocketBtn = document.getElementById('rocket-to-top');
+
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolledPct = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+
+                if (scrollProgressBar) {
+                    scrollProgressBar.style.width = scrolledPct + '%';
+                }
+                if (rocketBtn) {
+                    rocketBtn.classList.toggle('show-rocket', scrollTop > 380);
+                }
+            }
+
+            window.addEventListener('scroll', updateScrollUI, { passive: true });
+            updateScrollUI();
+        });
+
+        /* --------------------------------------------------------------------------
+           16. CUSTOM INTERACTIVE CURSOR FOLLOWER (Desktop Fine Pointer Only)
+           -------------------------------------------------------------------------- */
+        safeRun('custom-cursor', () => {
+            const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+            if (!hasFinePointer || prefersReducedMotion) return;
+
+            const cursorRing = document.getElementById('cursor-ring');
+            const cursorDot = document.getElementById('cursor-dot');
+            if (!cursorRing || !cursorDot) return;
+
+            let cursorX = window.innerWidth / 2;
+            let cursorY = window.innerHeight / 2;
+            let ringX = cursorX;
+            let ringY = cursorY;
+
+            window.addEventListener('mousemove', (e) => {
+                cursorX = e.clientX;
+                cursorY = e.clientY;
+                cursorDot.style.left = cursorX + 'px';
+                cursorDot.style.top = cursorY + 'px';
+            });
+
+            function updateCursorRing() {
+                ringX += (cursorX - ringX) * 0.18;
+                ringY += (cursorY - ringY) * 0.18;
+                cursorRing.style.left = ringX + 'px';
+                cursorRing.style.top = ringY + 'px';
+                requestAnimationFrame(updateCursorRing);
+            }
+            requestAnimationFrame(updateCursorRing);
+
+            document.querySelectorAll('a, button, label, .interactive-el').forEach((el) => {
+                el.addEventListener('mouseenter', () => cursorRing.classList.add('cursor-expanded'));
+                el.addEventListener('mouseleave', () => cursorRing.classList.remove('cursor-expanded'));
+            });
+        });
+
+        /* --------------------------------------------------------------------------
+           17. MOBILE MENU TOGGLE
+           -------------------------------------------------------------------------- */
+        safeRun('mobile-menu', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenuBtn || !mobileMenu) return;
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            document.querySelectorAll('.mobile-link').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        });
+
+        /* --------------------------------------------------------------------------
+           18. DYNAMIC COPYRIGHT YEAR (Shows 2026 now; auto-updates to 2026–YYYY)
+           -------------------------------------------------------------------------- */
+        safeRun('copyright-year', () => {
+            const yearEl = document.getElementById('copyright-year');
+            if (!yearEl) return;
+            const startYear = 2026;
+            const currentYear = new Date().getFullYear();
+            yearEl.textContent = currentYear > startYear
+                ? `${startYear}–${currentYear}`
+                : `${startYear}`;
+        });
+    </script>
+</body>
+</html>
